@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" role="img" aria-labelledby="judul">
+  <title id="judul">Ilustrasi Kantor Kelurahan Pejagan</title>
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfdbfe"/>
+      <stop offset="1" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="atap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="dinding" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="kaca" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfdbfe"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Langit -->
+  <rect width="600" height="440" fill="url(#langit)"/>
+  <circle cx="500" cy="78" r="34" fill="#fde68a" opacity=".9"/>
+  <circle cx="500" cy="78" r="50" fill="#fde68a" opacity=".25"/>
+  <g fill="#fff" opacity=".95">
+    <ellipse cx="120" cy="80" rx="46" ry="16"/><ellipse cx="150" cy="70" rx="30" ry="18"/><ellipse cx="96" cy="74" rx="22" ry="12"/>
+    <ellipse cx="380" cy="56" rx="38" ry="12"/><ellipse cx="402" cy="48" rx="24" ry="14"/>
+  </g>
+
+  <!-- Tanah & rumput -->
+  <rect y="352" width="600" height="88" fill="#dcfce7"/>
+  <rect y="352" width="600" height="6" fill="#86efac"/>
+  <!-- Jalan setapak -->
+  <path d="M262 364h76l42 76H220z" fill="#e2e8f0"/>
+  <path d="M296 370h8l6 70h-20z" fill="#cbd5e1"/>
+
+  <!-- Pohon kiri -->
+  <rect x="50" y="292" width="10" height="66" rx="3" fill="#92400e"/>
+  <circle cx="55" cy="280" r="34" fill="#22c55e"/>
+  <circle cx="34" cy="298" r="22" fill="#16a34a"/>
+  <circle cx="78" cy="296" r="24" fill="#16a34a"/>
+  <circle cx="60" cy="262" r="18" fill="#4ade80" opacity=".7"/>
+
+  <!-- Bayangan gedung -->
+  <ellipse cx="300" cy="362" rx="220" ry="10" fill="#1e3a8a" opacity=".12"/>
+
+  <!-- Badan gedung -->
+  <rect x="110" y="212" width="380" height="146" fill="url(#dinding)"/>
+  <rect x="110" y="336" width="380" height="22" fill="#cbd5e1"/>
+
+  <!-- Atap utama -->
+  <path d="M86 218 300 128l214 90z" fill="url(#atap)"/>
+  <rect x="82" y="212" width="436" height="12" rx="3" fill="#1e3a8a"/>
+
+  <!-- Teras depan (gable) -->
+  <path d="M180 228 300 166l120 62z" fill="#3b82f6"/>
+  <rect x="176" y="224" width="248" height="8" rx="2" fill="#1e40af"/>
+
+  <!-- Papan nama -->
+  <rect x="186" y="238" width="228" height="36" rx="5" fill="#1e3a8a"/>
+  <text x="300" y="254" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="800" fill="#fff" letter-spacing=".3">KANTOR KELURAHAN PEJAGAN</text>
+  <text x="300" y="267" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="7.5" font-weight="600" fill="#bfdbfe" letter-spacing="1.2">KECAMATAN BANGKALAN</text>
+
+  <!-- Tiang teras -->
+  <g fill="#e2e8f0" stroke="#cbd5e1">
+    <rect x="212" y="276" width="11" height="62"/>
+    <rect x="377" y="276" width="11" height="62"/>
+  </g>
+
+  <!-- Pintu -->
+  <rect x="270" y="284" width="60" height="54" rx="3" fill="#1e3a8a"/>
+  <rect x="274" y="288" width="24" height="50" fill="url(#kaca)" opacity=".85"/>
+  <rect x="302" y="288" width="24" height="50" fill="url(#kaca)" opacity=".85"/>
+  <circle cx="296" cy="314" r="1.6" fill="#fff"/><circle cx="304" cy="314" r="1.6" fill="#fff"/>
+
+  <!-- Jendela -->
+  <g>
+    <rect x="128" y="250" width="62" height="58" rx="3" fill="#1e40af"/>
+    <rect x="132" y="254" width="26" height="50" fill="url(#kaca)"/><rect x="160" y="254" width="26" height="50" fill="url(#kaca)"/>
+    <rect x="410" y="250" width="62" height="58" rx="3" fill="#1e40af"/>
+    <rect x="414" y="254" width="26" height="50" fill="url(#kaca)"/><rect x="442" y="254" width="26" height="50" fill="url(#kaca)"/>
+    <rect x="232" y="286" width="28" height="36" rx="2" fill="#1e40af"/><rect x="235" y="289" width="22" height="30" fill="url(#kaca)"/>
+    <rect x="340" y="286" width="28" height="36" rx="2" fill="#1e40af"/><rect x="343" y="289" width="22" height="30" fill="url(#kaca)"/>
+  </g>
+  <!-- Pantulan kaca -->
+  <g stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round">
+    <path d="M138 262l10-6M166 262l10-6M420 262l10-6M448 262l10-6"/>
+  </g>
+
+  <!-- Tangga -->
+  <rect x="258" y="338" width="84" height="7" fill="#e2e8f0"/>
+  <rect x="248" y="345" width="104" height="7" fill="#cbd5e1"/>
+  <rect x="238" y="352" width="124" height="7" fill="#e2e8f0"/>
+
+  <!-- Semak -->
+  <g fill="#22c55e">
+    <ellipse cx="150" cy="352" rx="34" ry="14"/><ellipse cx="200" cy="354" rx="22" ry="10"/>
+    <ellipse cx="400" cy="354" rx="22" ry="10"/><ellipse cx="452" cy="352" rx="34" ry="14"/>
+  </g>
+  <g fill="#16a34a">
+    <ellipse cx="130" cy="356" rx="16" ry="8"/><ellipse cx="470" cy="356" rx="16" ry="8"/>
+  </g>
+  <!-- Bunga -->
+  <g fill="#f472b6"><circle cx="160" cy="344" r="3"/><circle cx="176" cy="348" r="2.5"/><circle cx="440" cy="344" r="3"/><circle cx="426" cy="348" r="2.5"/></g>
+
+  <!-- Tiang bendera Merah Putih -->
+  <rect x="536" y="350" width="22" height="8" rx="2" fill="#94a3b8"/>
+  <rect x="545.5" y="150" width="3" height="200" fill="#64748b"/>
+  <circle cx="547" cy="148" r="4" fill="#fbbf24"/>
+  <path d="M549 156h46c-6 4-6 10 0 13h-46z" fill="#dc2626"/>
+  <path d="M549 169h46c-6 4-6 10 0 13h-46z" fill="#fff" stroke="#e5e7eb" stroke-width=".8"/>
+
+</svg>

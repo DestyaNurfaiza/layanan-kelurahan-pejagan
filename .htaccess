@@ -1,0 +1,30 @@
+# =====================================================================
+#  Supaya aplikasi bisa dibuka langsung dari http://localhost/layanan-kelurahan
+#  (folder di htdocs XAMPP), seperti versi lama.
+#  Di server online, LEBIH AMAN mengarahkan DocumentRoot/VirtualHost ke folder public/.
+# =====================================================================
+Options -Indexes
+
+# File & folder rahasia tidak boleh dibuka dari browser
+<FilesMatch "^(\.env.*|\.git.*|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js|.*\.(sql|md|log|sqlite|bak|sh))$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Folder program/data tidak boleh diakses langsung
+  RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor|node_modules|lang)(/|$) - [F,L,NC]
+
+  # Alamat .../public/... ditangani oleh public/.htaccess
+  RewriteRule ^public/ - [L]
+
+  # Pengendali utama
+  RewriteRule ^index\.php$ - [L]
+
+  # File statis (CSS, JS, gambar) diambil dari folder public/
+  RewriteRule ^(assets/.*|favicon\.ico|robots\.txt)$ public/$1 [L]
+
+  # Semua alamat lain -> index.php (Laravel)
+  RewriteRule ^ index.php [L]
+</IfModule>
