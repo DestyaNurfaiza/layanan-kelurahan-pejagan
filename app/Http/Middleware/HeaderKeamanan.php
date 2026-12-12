@@ -44,12 +44,19 @@ class HeaderKeamanan
         $html = str_contains((string) $h->get('Content-Type', 'text/html'), 'text/html');
         if ($html && config('kelurahan.csp_aktif') && !$h->has('Content-Security-Policy')) {
             $cdn = config('kelurahan.tailwind_cdn') ? ' https://cdn.tailwindcss.com' : '';
+            $storageOrigin = '';
+            if (config('services.supabase.storage_enabled')) {
+                $url = (string) config('services.supabase.url');
+                if (filter_var($url, FILTER_VALIDATE_URL) && parse_url($url, PHP_URL_SCHEME) === 'https') {
+                    $storageOrigin = ' https://'.parse_url($url, PHP_URL_HOST);
+                }
+            }
             $csp = implode('; ', [
                 "default-src 'self'",
                 "script-src 'self' 'nonce-{$nonce}'{$cdn}",
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
                 "font-src 'self' https://fonts.gstatic.com data:",
-                "img-src 'self' data: blob: https://*.googleusercontent.com",
+                "img-src 'self' data: blob: https://*.googleusercontent.com{$storageOrigin}",
                 "connect-src 'self'",
                 "object-src 'none'",
                 "base-uri 'self'",

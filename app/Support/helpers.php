@@ -91,7 +91,7 @@ function catat_keamanan(string $kejadian, array $data = []): void
 {
     try {
         $req = request();
-        Log::channel('keamanan')->warning($kejadian, $data + [
+        Log::channel(config('logging.security_channel', 'keamanan'))->warning($kejadian, $data + [
             'ip'      => $req?->ip(),
             'url'     => $req?->fullUrl(),
             'user_id' => Auth::id(),
@@ -903,6 +903,7 @@ function csp_nonce(): string
 // =====================================================================
 function gambar_publik_ada(?string $path): bool
 {
+    if ($path && app(\App\Services\SupabaseStorageService::class)->pathDariUrlPublik($path) !== null) return true;
     return !empty($path) && !str_contains($path, '..') && is_file(public_path($path));
 }
 

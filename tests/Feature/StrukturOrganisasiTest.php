@@ -102,7 +102,7 @@ class StrukturOrganisasiTest extends TestCase
             'unit_rangkap'    => 'sekretariat',
             'tingkat_rangkap' => 4,
             'is_plt_rangkap'  => '1',
-        ])->assertRedirect(url('pegawai/struktur?id=' . $baru->id));
+        ])->assertRedirect(url('pegawai/struktur?id=' . $baru->id . '#jabatan-tambahan'));
 
         $this->assertSame(2, DB::table('pejabat_jabatan')->where('pejabat_id', $baru->id)->count());
 

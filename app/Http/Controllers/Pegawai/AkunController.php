@@ -255,7 +255,7 @@ class AkunController extends Controller
             }
         } elseif ($id && $id !== (int) $u['id'] && DB::table('users')->where('id', $id)->exists()) {
             if ($aksi === 'aktif') {
-                DB::table('users')->where('id', $id)->update(['is_active' => DB::raw('1 - is_active'), 'updated_at' => $kini]);
+                DB::table('users')->where('id', $id)->update(['is_active' => DB::raw('NOT is_active'), 'updated_at' => $kini]);
                 catat_keamanan('Admin mengubah status aktif akun', ['target_id' => $id]);
                 flash('success', 'Status akun diubah.');
             } elseif ($aksi === 'reset') {

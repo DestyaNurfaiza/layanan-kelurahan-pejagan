@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * DATA AWAL — sama dengan bagian "DATA AWAL" di database.sql versi lama.
@@ -19,15 +20,20 @@ class DatabaseSeeder extends Seeder
     {
         $kini = now()->format('Y-m-d H:i:s');
 
-        // Akun admin awal. Email: admin@kelurahan.test  Kata sandi: Pegawai123!  (GANTI setelah login)
-        DB::table('users')->insertOrIgnore([
+        // Produksi hanya membuat admin bila sandi awal diberikan secara eksplisit.
+        // Akun contoh tetap tersedia untuk pengembangan dan pengujian lokal.
+        $adminPassword = config('seeding.admin_password');
+        if (filled($adminPassword) || !app()->isProduction()) {
+            DB::table('users')->insertOrIgnore([
             'nama' => 'Admin Kelurahan',
-            'email' => 'admin@kelurahan.test',
-            'password_hash' => '$2y$10$Ep1yIJP3bRRlIshvgc9Yq.iKcL52tv4EBTPFgUIq2h8hfVeR4WbHe',
+            'email' => config('seeding.admin_email'),
+            'password_hash' => filled($adminPassword) ? Hash::make($adminPassword)
+                : '$2y$10$Ep1yIJP3bRRlIshvgc9Yq.iKcL52tv4EBTPFgUIq2h8hfVeR4WbHe',
             'role' => 'admin',
             'created_at' => $kini,
             'updated_at' => $kini,
-        ]);
+            ]);
+        }
 
         // Lima layanan awal (versi lama)
         foreach ($this->layanan() as $l) {

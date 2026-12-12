@@ -24,7 +24,7 @@ class LayananController extends Controller
         $id = (int) $request->input('id', 0);
         $aksi = $request->input('aksi');
         if ($aksi === 'aktif') {
-            DB::table('layanan')->where('id', $id)->update(['aktif' => DB::raw('1 - aktif'), 'updated_at' => sekarang()]);
+            DB::table('layanan')->where('id', $id)->update(['aktif' => DB::raw('NOT aktif'), 'updated_at' => sekarang()]);
             flash('success', 'Status layanan diubah.');
         } elseif ($aksi === 'hapus') {
             if (DB::table('pengajuan')->where('layanan_id', $id)->exists()) {

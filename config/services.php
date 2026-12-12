@@ -42,4 +42,13 @@ return [
         'redirect'      => env('GOOGLE_REDIRECT_URI', rtrim((string) env('APP_URL', 'http://localhost'), '/').'/google-callback'),
     ],
 
+    // Hanya server Laravel yang menggunakan kunci ini; tidak dikirim ke browser.
+    'supabase' => [
+        'storage_enabled' => env('SUPABASE_STORAGE_ENABLED', false),
+        'url' => env('SUPABASE_URL', env('NEXT_PUBLIC_SUPABASE_URL', '')),
+        'secret_key' => env('SUPABASE_SECRET_KEY', env('SUPABASE_SERVICE_ROLE_KEY', '')),
+        'private_bucket' => env('SUPABASE_PRIVATE_BUCKET', 'kelurahan-private'),
+        'public_bucket' => env('SUPABASE_PUBLIC_BUCKET', 'kelurahan-public'),
+    ],
+
 ];

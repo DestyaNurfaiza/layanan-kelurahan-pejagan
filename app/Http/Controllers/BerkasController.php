@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Services\SupabaseStorageService;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 
 /**
@@ -40,23 +41,30 @@ class BerkasController extends Controller
             abort(404, 'Berkas tidak ditemukan.');
         }
 
-        // Cegah path traversal: file harus benar-benar berada di dalam folder berkas
-        $folder = realpath(folder_berkas());
-        $file   = $folder ? realpath($folder . '/' . $b['file_path']) : false;
-        if (!$file || !str_starts_with($file, $folder . DIRECTORY_SEPARATOR) || !is_file($file)) {
-            abort(404, 'Berkas tidak ditemukan.');
-        }
-
         $mime = in_array($b['mime'], array_keys(MIME_BERKAS), true) ? $b['mime'] : 'application/octet-stream';
         $nama = str_replace(['"', '\\', '/'], '', $b['nama_asli']) ?: 'berkas';
         $fallback = preg_replace('/[^\x20-\x7E]/', '_', $nama) ?: 'berkas';
         $jenis = $request->has('unduh') ? HeaderUtils::DISPOSITION_ATTACHMENT : HeaderUtils::DISPOSITION_INLINE;
 
-        return response()->file($file, [
+        $headers = [
             'Content-Type'            => $mime,
             'Content-Disposition'     => HeaderUtils::makeDisposition($jenis, $nama, $fallback),
             'X-Content-Type-Options'  => 'nosniff',
             'Cache-Control'           => 'private, max-age=0, no-store',
-        ]);
+        ];
+
+        $cloud = app(SupabaseStorageService::class);
+        if ($cloud->aktif()) {
+            $isi = $cloud->bacaPrivat($b['file_path']);
+            abort_if($isi === null, 404, 'Berkas tidak ditemukan.');
+            return response($isi, 200, $headers);
+        }
+
+        // Cegah path traversal pada penyimpanan lokal.
+        $folder = realpath(folder_berkas());
+        $file = $folder ? realpath($folder.'/'.$b['file_path']) : false;
+        abort_if(!$file || !str_starts_with($file, $folder.DIRECTORY_SEPARATOR) || !is_file($file), 404, 'Berkas tidak ditemukan.');
+
+        return response()->file($file, $headers);
     }
 }

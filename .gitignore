@@ -44,3 +44,5 @@ Thumbs.db
 !/public/assets/img/upload/**/.gitkeep
 /storage/app/private/berkas/*
 !/storage/app/private/berkas/.gitkeep
+
+.vercel

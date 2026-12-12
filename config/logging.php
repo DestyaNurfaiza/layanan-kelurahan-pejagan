@@ -19,6 +19,7 @@ return [
     */
 
     'default' => env('LOG_CHANNEL', 'stack'),
+    'security_channel' => env('LOG_SECURITY_CHANNEL', 'keamanan'),
 
     /*
     |--------------------------------------------------------------------------
