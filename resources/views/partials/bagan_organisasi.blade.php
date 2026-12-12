@@ -37,13 +37,7 @@
   @if ($sekretaris)
     @if ($pimpinan)<span class="bagan-pejagan__garis" aria-hidden="true"></span>@endif
     <div class="bagan-pejagan__node" @if ($pakaiAnimasi) data-reveal="zoom" data-delay="80" @endif>
-      <div class="grid w-full max-w-3xl justify-items-center gap-6 md:grid-cols-2">
-        <div class="flex w-full max-w-[270px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-biru-200 bg-white p-5 text-center">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-biru-700">Kelompok / Jabatan Fungsional</p>
-          <p class="mt-1 text-xs text-slate-500">Unsur Fungsional Kelurahan</p>
-        </div>
-        {!! kartu_pejabat($sekretaris) !!}
-      </div>
+      {!! kartu_pejabat($sekretaris) !!}
     </div>
   @endif
 

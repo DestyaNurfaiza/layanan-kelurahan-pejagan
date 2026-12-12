@@ -48,7 +48,7 @@ class StrukturOrganisasiTest extends TestCase
             ->assertOk()
             ->assertSee('ABD. AZIS, SE')
             ->assertSee('TRIANA INDAH LESTARI, SE. MM')
-            ->assertSee('Kelompok / Jabatan Fungsional')
+            ->assertDontSee('Kelompok / Jabatan Fungsional')
             ->assertSee('Plt. Kasie Pemerintahan')
             ->assertSee('Plt. Kasie Pemberdayaan Masyarakat')
             ->assertSee('Kasie Kesejahteraan Masyarakat')
@@ -56,6 +56,7 @@ class StrukturOrganisasiTest extends TestCase
 
         $this->get('/struktur')
             ->assertOk()
+            ->assertDontSee('Kelompok / Jabatan Fungsional')
             ->assertDontSee('22 Pegawai Unik')
             ->assertDontSee('24 Penugasan Jabatan')
             ->assertDontSee('Jabatan Rangkap / Plt.')
