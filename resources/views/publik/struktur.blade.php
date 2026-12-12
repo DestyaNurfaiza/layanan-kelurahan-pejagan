@@ -14,42 +14,9 @@
       <p class="mt-3 text-slate-600">{{ kel('wilayah') }}</p>
     </div>
 
-    <!-- Bagian 1: Bagan Organisasi Hierarkis -->
-    <div class="mt-10 flex flex-col items-center">
-      @if ($struktur['pimpinan'])
-        <div>{!! kartu_pejabat($struktur['pimpinan'], true) !!}</div>
-        <span class="h-10 w-0.5 bg-biru-200"></span>
-      @endif
-
-      @if ($struktur['sekretaris'])
-        <div class="relative grid w-full max-w-3xl items-center gap-6 md:grid-cols-2">
-          <div class="flex justify-center md:justify-end">
-            <div class="flex w-full max-w-[270px] flex-col items-center rounded-2xl border-2 border-dashed border-biru-200 bg-white/80 p-5 text-center">
-              <span class="grid h-12 w-12 place-items-center rounded-full bg-biru-50 text-biru-600">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.4-1.8M9 20H2v-2a4 4 0 017-2.6M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </span>
-              <p class="mt-3 text-[11px] font-bold uppercase tracking-wider text-biru-700">Kelompok / Jabatan Fungsional</p>
-              <p class="mt-1 text-xs text-slate-500">Unsur Fungsional Kelurahan</p>
-            </div>
-          </div>
-          <div class="flex justify-center md:justify-start">
-            {!! kartu_pejabat($struktur['sekretaris']) !!}
-          </div>
-        </div>
-        @if ($struktur['seksi'])<span class="h-10 w-0.5 bg-biru-200"></span>@endif
-      @endif
-
-      <div class="relative w-full">
-        @if (count($struktur['seksi']) > 1)<div class="absolute top-0 hidden h-0.5 bg-biru-200 lg:block" style="left: {{ $tepi }}%; right: {{ $tepi }}%"></div>@endif
-        <div class="grid justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-{{ max(1, min(4, count($struktur['seksi']))) }}">
-          @foreach ($struktur['seksi'] as $p)
-            <div class="relative flex w-full flex-col items-center lg:pt-10">
-              <span class="absolute top-0 hidden h-10 w-0.5 bg-biru-200 lg:block"></span>
-              {!! kartu_pejabat($p) !!}
-            </div>
-          @endforeach
-        </div>
-      </div>
+    <!-- Bagan hanya menampilkan pejabat yang memiliki data nyata. -->
+    <div class="mt-10">
+      @include('partials.bagan_organisasi')
     </div>
 
     <!-- Bagian 2: Daftar Perangkat Kelurahan per Unit Kerja -->

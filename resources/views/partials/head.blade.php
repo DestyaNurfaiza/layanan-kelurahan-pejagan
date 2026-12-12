@@ -47,5 +47,5 @@
     /* Gradasi khas: biru - putih - biru */
     .gradasi-bpb{background-image:linear-gradient(90deg,#1e3a8a 0%,#3b82f6 30%,#ffffff 50%,#3b82f6 70%,#1e3a8a 100%)}
   </style>
-  @if (!empty($cssTambahan))<link rel="stylesheet" href="{{ asset($cssTambahan) }}">@endif
+  @if (!empty($cssTambahan))<link rel="stylesheet" href="{{ asset($cssTambahan) }}?v={{ @filemtime(public_path($cssTambahan)) }}">@endif
 </head>

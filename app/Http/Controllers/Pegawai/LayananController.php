@@ -9,13 +9,28 @@ use Illuminate\Support\Facades\DB;
 /** JENIS LAYANAN SURAT (pegawai/layanan.php, pegawai/layanan-form.php) — khusus admin */
 class LayananController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $cari = trim((string) $request->query('cari', ''));
+        $cari = mb_substr($cari, 0, 100);
+        $query = DB::table('layanan as l')
+            ->select('l.*', DB::raw('(SELECT COUNT(*) FROM pengajuan p WHERE p.layanan_id = l.id) AS jml'));
+        if ($cari !== '') {
+            // Ejaan alternatif: "ijin" dan "izin" harus menemukan layanan yang sama.
+            $alternatif = array_unique([$cari, str_ireplace('ijin', 'izin', $cari), str_ireplace('izin', 'ijin', $cari)]);
+            $query->where(function ($q) use ($alternatif) {
+                foreach ($alternatif as $teks) {
+                    $like = '%' . addcslashes($teks, '%_\\') . '%';
+                    $q->orWhereLike('l.nama', $like)
+                        ->orWhereLike('l.ringkas', $like)
+                        ->orWhereLike('l.kode_surat', $like);
+                }
+            });
+        }
         return view('pegawai.layanan', [
             'u' => pengguna(), 'judul' => 'Jenis layanan', 'aktif' => 'layanan',
-            'daftar' => semua(DB::table('layanan as l')
-                ->select('l.*', DB::raw('(SELECT COUNT(*) FROM pengajuan p WHERE p.layanan_id = l.id) AS jml'))
-                ->orderBy('l.urutan')->orderBy('l.id')),
+            'cari' => $cari,
+            'daftar' => semua($query->orderBy('l.urutan')->orderBy('l.id')),
         ]);
     }
 

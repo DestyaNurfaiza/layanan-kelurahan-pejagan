@@ -144,12 +144,17 @@
       </button>
       <h1 class="truncate text-lg font-bold text-biru-950">{{ $judulHalaman }}</h1>
 
-      @if ($pegawai)
-        <form action="{{ url('pegawai/pengajuan') }}" class="ml-4 hidden flex-1 md:block md:max-w-xs">
-          <input type="hidden" name="status" value="semua">
+      @if ($pegawai && in_array($aktif, ['pengajuan', 'layanan'], true))
+        @php
+          $searchLayanan = $aktif === 'layanan';
+          $alamatSearch = $searchLayanan ? 'pegawai/layanan' : 'pegawai/pengajuan';
+          $placeholderSearch = $searchLayanan ? 'Cari jenis surat atau layanan…' : 'Cari nama pemohon, NIK, atau kode…';
+        @endphp
+        <form action="{{ url($alamatSearch) }}" method="get" role="search" aria-label="{{ $searchLayanan ? 'Cari jenis layanan' : 'Cari pengajuan surat' }}" class="ml-4 hidden flex-1 md:block md:max-w-xs">
+          @unless ($searchLayanan)<input type="hidden" name="status" value="semua">@endunless
           <label class="flex items-center gap-2 rounded-full bg-slate-100/80 px-4 py-2 text-sm text-slate-500 ring-1 ring-transparent focus-within:bg-white focus-within:ring-biru-200">
             <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-            <input name="cari" maxlength="100" placeholder="Cari nama, NIK, atau kode…" class="w-full bg-transparent text-slate-700 outline-none placeholder:text-slate-400">
+            <input name="cari" type="search" maxlength="100" value="{{ request('cari', '') }}" placeholder="{{ $placeholderSearch }}" aria-label="{{ $placeholderSearch }}" class="w-full bg-transparent text-slate-700 outline-none placeholder:text-slate-400">
           </label>
         </form>
       @endif

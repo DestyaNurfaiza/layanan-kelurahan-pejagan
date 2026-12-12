@@ -3,6 +3,54 @@
 // =====================================================
 document.addEventListener('DOMContentLoaded', () => {
 
+  // MP4 dikirim langsung ke penyimpanan menggunakan izin sementara milik sesi ini.
+  const videoTicket = document.querySelector('[data-video-upload]');
+  if (videoTicket) {
+    const form = videoTicket.form;
+    const input = form.querySelector('#video_file');
+    const status = form.querySelector('[data-nama-file="video_file"]');
+    let busy = false;
+    form.addEventListener('submit', async e => {
+      if (!input.files.length) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (busy || !form.reportValidity()) return;
+      const file = input.files[0];
+      if (file.type !== 'video/mp4' || file.size > 20 * 1024 * 1024 || file.size < 12) {
+        status.textContent = 'Pilih video MP4 yang valid, maksimal 20 MB.';
+        return;
+      }
+      busy = true;
+      const btn = form.querySelector('[data-submit]');
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah video...';
+      try {
+        const response = await fetch(videoTicket.dataset.videoUpload, {
+          method: 'POST', credentials: 'same-origin',
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': form.querySelector('[name="_token"]').value},
+          body: JSON.stringify({size: file.size, type: file.type}),
+        });
+        const ticket = await response.json();
+        if (!response.ok) throw new Error(ticket.message || 'Unggahan belum dapat disiapkan.');
+        const body = new FormData();
+        body.append('cacheControl', '3600');
+        body.append('', file);
+        const upload = await fetch(ticket.url, {method: 'PUT', body, headers: {'x-upsert': 'false'}});
+        if (!upload.ok) throw new Error('Video gagal diunggah. Periksa koneksi lalu coba lagi.');
+        videoTicket.value = ticket.id;
+        input.value = '';
+        status.textContent = 'Video selesai diunggah. Menyimpan berita...';
+        btn.disabled = false;
+        form.requestSubmit();
+      } catch (error) {
+        status.textContent = error.message;
+        btn.disabled = false;
+        btn.textContent = label;
+      } finally { busy = false; }
+    }, true);
+  }
+
   // ---------- Menu HP ----------
   const tombolMenu = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('[data-menu]');

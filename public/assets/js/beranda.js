@@ -99,11 +99,15 @@
     menuLayar.classList.toggle('buka', buka);
     burger.classList.toggle('buka', buka);
     burger.setAttribute('aria-expanded', buka);
+    burger.setAttribute('aria-label', buka ? 'Tutup menu' : 'Buka menu');
+    menuLayar.inert = !buka;
+    menuLayar.setAttribute('aria-hidden', !buka);
     document.body.style.overflow = buka ? 'hidden' : '';
   };
   burger.addEventListener('click', () => aturMenu(!menuLayar.classList.contains('buka')));
   $$('a', menuLayar).forEach(a => a.addEventListener('click', () => aturMenu(false)));
   addEventListener('keydown', e => e.key === 'Escape' && aturMenu(false));
+  matchMedia('(min-width: 1280px)').addEventListener('change', e => { if (e.matches) aturMenu(false); });
 
   // ---------- 7. Elemen muncul saat digulir ----------
   const pengamatMuncul = new IntersectionObserver((entri) => {
@@ -216,20 +220,33 @@
     dialogBerita.addEventListener('click', e => { if (e.target === dialogBerita) dialogBerita.close(); });
   }
 
-  // ---------- Saring surat per seksi ----------
+  // ---------- Cari layanan dan filter seksi (halaman /layanan) ----------
+  const cariLayanan = document.querySelector('#cari-jenis-layanan');
+  const infoLayanan = document.querySelector('[data-hasil-layanan]');
+  const kosongLayanan = document.querySelector('[data-kosong-layanan]');
   const saring = document.querySelector('[data-saring-seksi]');
+  const normalisasi = teks => String(teks || '').toLocaleLowerCase('id').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ijin/g, 'izin').trim();
+  const terapkanFilter = () => {
+    const seksi = saring?.querySelector('button[data-seksi][aria-pressed="true"]')?.dataset.seksi || '';
+    const kata = normalisasi(cariLayanan?.value);
+    const daftar = document.querySelectorAll('#daftar-jenis-layanan [data-kartu-seksi]');
+    let terlihat = 0;
+    daftar.forEach(k => {
+      const cocok = (!seksi || k.dataset.kartuSeksi === seksi) && (!kata || normalisasi(k.textContent).includes(kata));
+      k.hidden = !cocok;
+      k.style.display = cocok ? '' : 'none';
+      if (cocok) { terlihat++; k.classList.add('tampil'); }
+    });
+    if (kosongLayanan) kosongLayanan.hidden = terlihat !== 0 || daftar.length === 0;
+    if (infoLayanan) infoLayanan.textContent = kata || seksi ? `${terlihat} layanan ditemukan` : '';
+  };
+  cariLayanan?.addEventListener('input', terapkanFilter);
   if (saring) {
     saring.addEventListener('click', e => {
       const tombol = e.target.closest('button[data-seksi]');
       if (!tombol) return;
-      const seksi = tombol.dataset.seksi;
       saring.querySelectorAll('button[data-seksi]').forEach(b => b.setAttribute('aria-pressed', b === tombol ? 'true' : 'false'));
-      document.querySelectorAll('[data-kartu-seksi]').forEach(k => {
-        const cocok = !seksi || k.dataset.kartuSeksi === seksi;
-        k.hidden = !cocok;
-        k.style.display = cocok ? '' : 'none';
-        if (cocok) k.classList.add('tampil'); // langsung tampil tanpa menunggu animasi gulir
-      });
+      terapkanFilter();
     });
   }
 })();

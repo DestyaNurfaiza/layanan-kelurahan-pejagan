@@ -7,7 +7,7 @@
 
 @include('partials.nav_publik')
 
-<main>
+<main class="overflow-x-clip">
 <!-- ================= HERO ================= -->
 <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-biru-100 via-white to-biru-100 pb-28 pt-28 lg:pb-32 lg:pt-32">
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white"></div>
@@ -204,41 +204,7 @@
     </div>
 
     <div class="mt-14 flex flex-col items-center">
-      @if ($struktur['pimpinan'])
-        <div data-reveal="zoom">{!! kartu_pejabat($struktur['pimpinan'], true) !!}</div>
-        <span class="h-10 w-0.5 bg-biru-200"></span>
-      @endif
-
-      @if ($struktur['sekretaris'])
-        <div class="relative grid w-full max-w-3xl items-center gap-6 md:grid-cols-2">
-          <div class="flex justify-center md:justify-end" data-reveal="zoom" data-delay="80">
-            <div class="flex w-full max-w-[270px] flex-col items-center rounded-2xl border-2 border-dashed border-biru-200 bg-white/80 p-5 text-center">
-              <span class="grid h-12 w-12 place-items-center rounded-full bg-biru-50 text-biru-600">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.4-1.8M9 20H2v-2a4 4 0 017-2.6M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              </span>
-              <p class="mt-3 text-[11px] font-bold uppercase tracking-wider text-biru-700">Kelompok / Jabatan Fungsional</p>
-              <p class="mt-1 text-xs text-slate-500">Unsur Fungsional Kelurahan</p>
-            </div>
-          </div>
-          <div class="flex justify-center md:justify-start" data-reveal="zoom" data-delay="120">
-            {!! kartu_pejabat($struktur['sekretaris']) !!}
-          </div>
-        </div>
-        @if ($struktur['seksi'])<span class="h-10 w-0.5 bg-biru-200"></span>@endif
-      @endif
-
-      <div class="relative w-full">
-        <!-- garis mendatar penghubung para kasi (layar besar) -->
-        @if (count($struktur['seksi']) > 1)<div class="absolute top-0 hidden h-0.5 bg-biru-200 lg:block" style="left: {{ $tepi }}%; right: {{ $tepi }}%"></div>@endif
-        <div class="grid justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-{{ max(1, min(4, count($struktur['seksi']))) }}">
-          @foreach ($struktur['seksi'] as $i => $p)
-            <div class="relative flex w-full flex-col items-center lg:pt-10" data-reveal="naik" data-delay="{{ 150 + $i * 100 }}">
-              <span class="absolute top-0 hidden h-10 w-0.5 bg-biru-200 lg:block"></span>
-              {!! kartu_pejabat($p) !!}
-            </div>
-          @endforeach
-        </div>
-      </div>
+      @include('partials.bagan_organisasi', ['pakaiAnimasi' => true])
 
       <div class="mt-12 text-center" data-reveal="naik">
         <a href="{{ url('struktur') }}" class="inline-flex items-center gap-2 rounded-full border-2 border-biru-700 px-7 py-3 text-sm font-semibold text-biru-700 transition hover:bg-biru-700 hover:text-white">
@@ -273,13 +239,7 @@
         @endphp
         <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl" data-reveal="naik" data-delay="{{ $i * 100 }}">
           <div class="relative aspect-[16/10] overflow-hidden">
-            @if ($adaGambar)
-              <img src="{{ asset($b['gambar']) }}" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-            @else
-              <div class="grid h-full w-full place-items-center bg-gradient-to-br {{ $w['latar'] }} transition duration-500 group-hover:scale-105">
-                <svg class="h-16 w-16 text-white/80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $w['ikon'] }}"/></svg>
-              </div>
-            @endif
+            @include('partials.thumbnail_berita', ['b' => $b, 'w' => $w])
             <span class="absolute left-4 top-4 rounded-full {{ $w['chip'] }} px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{{ $b['kategori'] }}</span>
           </div>
           <div class="flex flex-1 flex-col p-6">
@@ -298,6 +258,7 @@
           <h3 class="mt-3 text-2xl font-extrabold leading-tight text-biru-950">{{ $b['judul'] }}</h3>
           <p class="mt-1 text-sm text-slate-400">{{ tanggal_indo($b['tanggal']) }}</p>
           @if ($adaGambar)<img src="{{ asset($b['gambar']) }}" alt="" class="mt-5 w-full rounded-xl">@endif
+          @include('partials.video_berita', ['item' => $b])
           <div class="mt-5 space-y-4 leading-relaxed text-slate-700">
             @foreach (preg_split('/\n\s*\n/', $b['isi']) as $par)<p>{{ trim($par) }}</p>@endforeach
           </div>

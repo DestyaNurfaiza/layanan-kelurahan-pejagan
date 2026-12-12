@@ -5,6 +5,20 @@
   <a href="{{ url('pegawai/layanan-form') }}" class="{{ KELAS_TOMBOL }}">+ Tambah layanan</a>
 </div>
 
+<form action="{{ url('pegawai/layanan') }}" method="get" role="search" class="mt-5 flex gap-2 md:hidden">
+  <input type="search" name="cari" maxlength="100" value="{{ $cari ?? '' }}" placeholder="Cari jenis surat (mis. ijin)…" aria-label="Cari jenis layanan" class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm outline-none focus:border-biru-500">
+  <button type="submit" class="rounded-xl bg-biru-600 px-4 py-2 text-sm font-semibold text-white">Cari</button>
+</form>
+@if (!empty($cari))
+  <div class="mt-5 flex items-center justify-between gap-3 rounded-xl bg-biru-50 px-4 py-3 text-sm text-biru-900" role="status">
+    <span>{{ count($daftar) }} layanan ditemukan untuk <strong>“{{ $cari }}”</strong>.</span>
+    <a href="{{ url('pegawai/layanan') }}" class="shrink-0 font-bold text-biru-700 underline">Hapus filter</a>
+  </div>
+@endif
+@if (empty($daftar))
+  <div class="mt-6 rounded-2xl border border-dashed border-slate-200 bg-white px-5 py-10 text-center text-slate-500">Tidak ada jenis layanan yang cocok. Coba kata kunci lain.</div>
+@endif
+
 @foreach (layanan_per_seksi($daftar) as $kunciSeksi => $isiSeksi)
 <h2 class="mt-7 flex items-center gap-3 text-sm font-bold uppercase tracking-wider text-biru-700">{{ nama_seksi($kunciSeksi) }} <span class="rounded-full bg-biru-50 px-2 py-0.5 text-[11px]">{{ count($isiSeksi) }}</span><span class="h-px flex-1 bg-biru-100"></span></h2>
 <div class="mt-3 grid gap-4 md:grid-cols-2">

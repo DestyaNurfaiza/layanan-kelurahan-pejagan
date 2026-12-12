@@ -56,12 +56,13 @@ class HeaderKeamanan
                 "script-src 'self' 'nonce-{$nonce}'{$cdn}",
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
                 "font-src 'self' https://fonts.gstatic.com data:",
-                "img-src 'self' data: blob: https://*.googleusercontent.com{$storageOrigin}",
-                "connect-src 'self'",
+                "img-src 'self' data: blob: https://*.googleusercontent.com https://i.ytimg.com{$storageOrigin}",
+                "media-src 'self' blob:{$storageOrigin}",
+                "connect-src 'self'{$storageOrigin}",
                 "object-src 'none'",
                 "base-uri 'self'",
                 "form-action 'self' https://accounts.google.com",
-                "frame-src https://www.google.com https://maps.google.com", // hanya untuk peta Google Maps di bagian Kontak
+                "frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com https://player.vimeo.com",
                 "frame-ancestors 'none'",
             ]);
             $h->set(config('kelurahan.csp_report_only') ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy', $csp);

@@ -23,7 +23,13 @@
       </div>
     </div>
 
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style="perspective:1200px">
+    <div class="mt-8 max-w-xl">
+      <label for="cari-jenis-layanan" class="mb-2 block text-sm font-semibold text-biru-950">Cari jenis layanan</label>
+      <input id="cari-jenis-layanan" type="search" maxlength="100" autocomplete="off" placeholder="Contoh: ijin keramaian, domisili, usaha…" class="w-full rounded-2xl border border-biru-200 bg-white px-5 py-3 text-sm outline-none focus:border-biru-600 focus:ring-2 focus:ring-biru-100" aria-controls="daftar-jenis-layanan">
+      <p class="mt-2 text-xs text-slate-500" data-hasil-layanan role="status" aria-live="polite"></p>
+    </div>
+    <p data-kosong-layanan hidden class="mt-6 rounded-xl border border-dashed border-slate-200 p-8 text-center text-slate-600">Layanan tidak ditemukan. Coba kata kunci lain atau pilih Semua seksi.</p>
+    <div id="daftar-jenis-layanan" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" style="perspective:1200px">
       @foreach ($layanan as $i => $l)
         @include('publik.kartu-layanan')
       @endforeach

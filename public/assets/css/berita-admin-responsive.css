@@ -1,0 +1,22 @@
+/* Specific layout rules: CSS bundle can be stale when Blade uses new Tailwind classes. */
+.berita-admin-list { min-width: 0; }
+.berita-admin-card { min-width: 0; height: auto; min-height: 0; align-items: stretch; }
+.berita-admin-media { flex-shrink: 0; height: 10rem; min-height: 0; }
+.berita-admin-info { min-width: 0; }
+.berita-admin-actions { min-width: 0; }
+.berita-admin-actions > * { min-width: 0; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .berita-admin-media { height: 11rem; }
+}
+@media (min-width: 1024px) {
+  .berita-admin-card { display: flex; flex-direction: row; align-items: center; gap: 1rem; padding: 1rem; }
+  .berita-admin-media { width: 9rem; height: 6rem; flex: 0 0 9rem; }
+  .berita-admin-info { flex: 1 1 auto; min-width: 0; }
+  .berita-admin-actions { display: flex; flex: 0 0 auto; width: auto; max-width: 22rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+  .berita-admin-actions > * { max-width: 100%; }
+}
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .berita-admin-card { flex-wrap: wrap; }
+  .berita-admin-info { flex-basis: calc(100% - 10rem); }
+  .berita-admin-actions { flex-basis: 100%; max-width: none; justify-content: flex-end; }
+}

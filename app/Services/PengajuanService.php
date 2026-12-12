@@ -312,13 +312,15 @@ class PengajuanService
         return ['ok' => true, 'id' => $id, 'galat' => null, 'lamaInput' => $lamaInput];
     }
 
-    /** Pastikan berkas dari draft masih ada dan aman di dalam folder_berkas(). */
+    /** Metadata berasal dari draft milik pemohon; periksa penyimpanan yang aktif. */
     public function berkasDraftValid(array $meta): bool
     {
         $path = $meta['path'] ?? '';
         if (!is_string($path) || $path === '' || str_contains($path, '..')) {
             return false;
         }
+        $cloud = app(SupabaseStorageService::class);
+        if ($cloud->aktif()) return $cloud->infoPrivat($path) !== null;
         $folder = realpath(folder_berkas());
         $file = $folder ? realpath($folder . '/' . $path) : false;
         return $file && str_starts_with($file, $folder . DIRECTORY_SEPARATOR) && is_file($file);

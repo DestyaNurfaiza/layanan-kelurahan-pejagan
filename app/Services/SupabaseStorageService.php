@@ -46,10 +46,18 @@ class SupabaseStorageService
 
     public function siapkanBucket(string $bucket, bool $public): void
     {
+        $settings = [
+            'public' => $public,
+            'file_size_limit' => ($public ? 20 : (int) config('kelurahan.upload_maks_mb', 2)) * 1024 * 1024,
+            'allowed_mime_types' => $public ? [...array_keys(MIME_GAMBAR), 'video/mp4'] : array_keys(MIME_BERKAS),
+        ];
         $existing = $this->client()->get('/bucket/'.rawurlencode($bucket));
         if ($existing->successful()) {
             if ((bool) $existing->json('public') !== $public) {
                 throw new RuntimeException('Hak akses bucket penyimpanan tidak sesuai.');
+            }
+            if (!$this->client()->put('/bucket/'.rawurlencode($bucket), $settings)->successful()) {
+                throw new RuntimeException('Batas penyimpanan belum dapat diperbarui.');
             }
             return;
         }
@@ -57,9 +65,7 @@ class SupabaseStorageService
             throw new RuntimeException('Konfigurasi bucket belum dapat diperiksa.');
         }
         $response = $this->client()->post('/bucket', [
-            'id' => $bucket, 'name' => $bucket, 'public' => $public,
-            'file_size_limit' => (int) config('kelurahan.upload_maks_mb', 2) * 1024 * 1024,
-            'allowed_mime_types' => $public ? array_keys(MIME_GAMBAR) : array_keys(MIME_BERKAS),
+            'id' => $bucket, 'name' => $bucket, ...$settings,
         ]);
         if (!$response->successful()) throw new RuntimeException('Bucket penyimpanan gagal dibuat.');
     }
@@ -75,6 +81,43 @@ class SupabaseStorageService
         if (!$response->successful()) throw new RuntimeException('Berkas online belum dapat diakses. Coba lagi nanti.');
 
         return $response->body();
+    }
+
+    public function infoPrivat(string $path): ?array
+    {
+        return $this->info(config('services.supabase.private_bucket'), $path);
+    }
+
+    public function info(string $bucket, string $path): ?array
+    {
+        $response = $this->client()->get('/object/info/'.$this->objectPath($bucket, $path));
+        if (in_array($response->status(), [400, 404], true)
+            && in_array($response->json('statusCode'), [null, '404', 404], true)) return null;
+        if (!$response->successful()) throw new RuntimeException('Berkas online belum dapat diperiksa. Coba lagi nanti.');
+        return $response->json();
+    }
+
+    public function tautanUnggahVideo(string $path): string
+    {
+        $response = $this->client()->post('/object/upload/sign/'.$this->objectPath(config('services.supabase.public_bucket'), $path), []);
+        if (!$response->successful() || !is_string($response->json('url'))) throw new RuntimeException('Unggahan video belum dapat disiapkan.');
+        return rtrim(config('services.supabase.url'), '/').'/storage/v1'.$response->json('url');
+    }
+
+    public function periksaVideo(string $path, int $size): void
+    {
+        $bucket = config('services.supabase.public_bucket');
+        $info = $this->info($bucket, $path);
+        $meta = $info['metadata'] ?? [];
+        if (!$info || (int) ($meta['size'] ?? $info['size'] ?? 0) !== $size || $size < 12 || $size > 20 * 1024 * 1024
+            || ($meta['mimetype'] ?? $info['content_type'] ?? $info['contentType'] ?? '') !== 'video/mp4') {
+            throw new RuntimeException('Video belum selesai diunggah atau formatnya tidak valid.');
+        }
+        $response = $this->client()->withHeaders(['Range' => 'bytes=0-4095'])->get('/object/'.$this->objectPath($bucket, $path));
+        if (!$response->successful() || (new \finfo(FILEINFO_MIME_TYPE))->buffer($response->body()) !== 'video/mp4') {
+            $this->hapus($bucket, $path);
+            throw new RuntimeException('Isi video harus berupa MP4 yang valid.');
+        }
     }
 
     public function hapus(string $bucket, string $path): void

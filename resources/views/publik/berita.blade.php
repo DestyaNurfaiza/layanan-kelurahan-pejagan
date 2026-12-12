@@ -23,9 +23,10 @@
           <time class="text-slate-500">{{ tanggal_indo($satu['tanggal']) }}</time>
         </div>
         <h1 class="mt-3 text-3xl font-extrabold leading-tight text-biru-950 sm:text-4xl">{{ $satu['judul'] }}</h1>
-        @if ($satu['gambar'])
+        @if (gambar_publik_ada($satu['gambar']))
           <img src="{{ asset($satu['gambar']) }}" alt="" class="mt-6 aspect-[16/9] w-full rounded-2xl object-cover">
         @endif
+        @include('partials.video_berita', ['item' => $satu])
         <div class="mt-6 max-w-3xl space-y-5 text-lg leading-relaxed text-slate-700">
           @foreach (preg_split('/\n\s*\n/', $satu['isi']) as $par)<p>{!! nl2br(e(trim($par))) !!}</p>@endforeach
         </div>
@@ -59,11 +60,7 @@
         @php $w = WARNA_KATEGORI[$b['kategori']] ?? WARNA_KATEGORI['Berita']; @endphp
         <a href="{{ url('berita?id=' . $b['id']) }}" class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
           <div class="relative aspect-[16/10] overflow-hidden">
-            @if ($b['gambar'])
-              <img src="{{ asset($b['gambar']) }}" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-            @else
-              <div class="grid h-full w-full place-items-center bg-gradient-to-br {{ $w['latar'] }}"><svg class="h-14 w-14 text-white/80" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $w['ikon'] }}"/></svg></div>
-            @endif
+            @include('partials.thumbnail_berita', ['b' => $b, 'w' => $w])
             <span class="absolute left-4 top-4 rounded-full {{ $w['chip'] }} px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white">{{ $b['kategori'] }}</span>
           </div>
           <div class="flex flex-1 flex-col p-6">

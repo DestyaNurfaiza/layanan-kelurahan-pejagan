@@ -16,7 +16,7 @@ class UbahPasswordRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'password_lama'    => ['required', 'string'],
+            'password_lama'    => [\Illuminate\Validation\Rule::requiredIf(fn () => (bool) $this->user()?->password_hash), 'nullable', 'string'],
             'password'         => ['required', 'string', 'min:8', 'max:72'],
             'password_confirm' => ['required', 'same:password'],
         ];

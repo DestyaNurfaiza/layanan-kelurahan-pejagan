@@ -241,21 +241,25 @@ class DraftController extends Controller
             abort(404, 'Berkas draft tidak ditemukan.');
         }
 
-        $folder = realpath(folder_berkas());
-        $file = $folder ? realpath($folder . '/' . $meta['path']) : false;
-        if (!$file || !str_starts_with($file, $folder . DIRECTORY_SEPARATOR) || !is_file($file)) {
-            abort(404, 'Berkas draft tidak ditemukan.');
-        }
-
         $mime = in_array($meta['mime'] ?? '', array_keys(MIME_BERKAS), true) ? $meta['mime'] : 'application/octet-stream';
         $nama = str_replace(['"', '\\', '/'], '', $meta['nama_asli'] ?? 'berkas') ?: 'berkas';
         $fallback = preg_replace('/[^\x20-\x7E]/', '_', $nama) ?: 'berkas';
 
-        return response()->file($file, [
+        $headers = [
             'Content-Type'           => $mime,
             'Content-Disposition'    => HeaderUtils::makeDisposition(HeaderUtils::DISPOSITION_INLINE, $nama, $fallback),
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control'          => 'private, max-age=0, no-store',
-        ]);
+        ];
+        $cloud = app(\App\Services\SupabaseStorageService::class);
+        if ($cloud->aktif()) {
+            $body = $cloud->bacaPrivat($meta['path']);
+            abort_if($body === null, 404, 'Berkas draft tidak ditemukan.');
+            return response($body, 200, $headers);
+        }
+        $folder = realpath(folder_berkas());
+        $file = $folder ? realpath($folder . '/' . $meta['path']) : false;
+        abort_unless($file && str_starts_with($file, $folder . DIRECTORY_SEPARATOR) && is_file($file), 404, 'Berkas draft tidak ditemukan.');
+        return response()->file($file, $headers);
     }
 }

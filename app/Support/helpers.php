@@ -939,3 +939,41 @@ function label_bagian(string $teks, bool $gelap = false): string
     $warna = $gelap ? 'text-langit-300' : 'text-biru-600';
     return '<p class="text-xs font-bold uppercase tracking-[.2em] ' . $warna . '">' . e($teks) . '</p>';
 }
+
+function video_berita_ada(?string $path): bool
+{
+    if (!$path) return false;
+    $cloud = app(\App\Services\SupabaseStorageService::class);
+    $remote = $cloud->pathDariUrlPublik($path);
+    if ($remote !== null) return (bool) preg_match('~^berita-video/[a-f0-9]{32}\.mp4$~', $remote);
+    return (bool) preg_match('~^assets/video/berita/[a-f0-9]{32}\.mp4$~', $path) && gambar_publik_ada($path);
+}
+
+function embed_video_berita(?string $url): ?string
+{
+    if (!$url || !filter_var($url, FILTER_VALIDATE_URL)) return null;
+    $parts = parse_url($url);
+    if (($parts['scheme'] ?? '') !== 'https' || empty($parts['host'])) return null;
+    $host = strtolower($parts['host']);
+    $path = trim($parts['path'] ?? '', '/');
+    parse_str($parts['query'] ?? '', $query);
+
+    if (in_array($host, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'], true)) {
+        $id = in_array($host, ['youtu.be', 'www.youtu.be'], true) ? $path : (($path === 'watch') ? ($query['v'] ?? '') : (preg_match('~^(?:shorts|embed)/([A-Za-z0-9_-]{11})$~', $path, $m) ? $m[1] : ''));
+        return is_string($id) && preg_match('/^[A-Za-z0-9_-]{11}$/', $id) ? 'https://www.youtube-nocookie.com/embed/' . $id : null;
+    }
+    if (in_array($host, ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'], true)) {
+        if (preg_match('~^(?:video/)?([0-9]{6,12})$~', $path, $m)) return 'https://player.vimeo.com/video/' . $m[1];
+    }
+    return null;
+}
+
+/** Thumbnail video YouTube dari URL yang sudah divalidasi oleh embed_video_berita(). */
+function thumbnail_youtube_berita(?string $url): ?string
+{
+    $embed = embed_video_berita($url);
+    if ($embed && preg_match('~^https://www\.youtube-nocookie\.com/embed/([A-Za-z0-9_-]{11})$~', $embed, $m)) {
+        return 'https://i.ytimg.com/vi/' . $m[1] . '/hqdefault.jpg';
+    }
+    return null;
+}

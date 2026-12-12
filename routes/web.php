@@ -100,6 +100,7 @@ Route::prefix('pegawai')->middleware(['peran:pegawai', 'auth.session'])->group(f
     Route::get('/berita', [Pegawai\BeritaController::class, 'index']);
     Route::post('/berita', [Pegawai\BeritaController::class, 'aksi']);
     Route::get('/berita-form', [Pegawai\BeritaController::class, 'form']);
+    Route::post('/berita/video-upload', [Pegawai\BeritaController::class, 'siapkanVideo'])->middleware('throttle:kirim-form');
     Route::post('/berita-form', [Pegawai\BeritaController::class, 'simpan'])->middleware('throttle:kirim-form');
     // Admin only routes
     Route::middleware('peran:admin')->group(function () {

@@ -173,6 +173,10 @@ class AuthController extends Controller
 
     public function lupa(LupaPasswordRequest $request)
     {
+        if (!email_aktif() && !app()->environment('local', 'testing')) {
+            flash('error', 'Pemulihan lewat email belum tersedia. Jika akun terhubung ke Google, masuk dengan Google lalu buka Ubah Kata Sandi. Untuk akun lainnya, hubungi admin kelurahan untuk reset kata sandi.');
+            return redirect(url('lupa-password'));
+        }
         $email = strtolower(trim((string) $request->input('email', '')));
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -206,7 +210,11 @@ class AuthController extends Controller
                  . '<p>Tautan berlaku ' . kel('reset_token_menit') . ' menit dan hanya bisa dipakai sekali.</p>'
                  . '<p>Kalau kamu tidak meminta ini, abaikan email ini. Kata sandi kamu tetap aman.</p>';
 
-            kirim_email($u->email, $u->nama, 'Atur ulang kata sandi - ' . kel('nama'), template_email('Atur ulang kata sandi', $isi), $tautan);
+            if (!kirim_email($u->email, $u->nama, 'Atur ulang kata sandi - ' . kel('nama'), template_email('Atur ulang kata sandi', $isi), $tautan)) {
+                DB::table('password_resets')->where('token_hash', hash('sha256', $token))->delete();
+                flash('error', 'Tautan belum dapat dikirim. Coba lagi nanti, masuk dengan Google, atau hubungi admin kelurahan.');
+                return redirect(url('lupa-password'));
+            }
         }
 
         flash('success', 'Jika email tersebut terdaftar, tautan untuk mengatur ulang kata sandi sudah kami kirim. Cek kotak masuk atau folder spam.');
