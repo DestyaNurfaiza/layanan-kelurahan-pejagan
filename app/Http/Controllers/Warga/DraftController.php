@@ -14,6 +14,16 @@ use Symfony\Component\HttpFoundation\HeaderUtils;
  */
 class DraftController extends Controller
 {
+    private function siapkanDraft(array $u, int $pemohonId, int $layananId, ?int $pengajuanId): Draft
+    {
+        // firstOrCreate menangani dua permintaan awal yang memakai scope sama.
+        return Draft::firstOrCreate(
+            ['scope_key' => Draft::makeScopeKey($u['id'], $pemohonId, $layananId, $pengajuanId)],
+            ['user_id' => $u['id'], 'pemohon_id' => $pemohonId, 'layanan_id' => $layananId,
+                'pengajuan_id' => $pengajuanId, 'data' => [], 'files' => []]
+        );
+    }
+
     /** Cek apakah pengguna boleh membuat/mengakses draft untuk pemohonId tersebut. */
     private function autorisasiPemohon(array $u, int $pemohonId, ?int $pengajuanId): ?string
     {
@@ -94,19 +104,10 @@ class DraftController extends Controller
         ];
 
         $scopeKey = Draft::makeScopeKey($u['id'], $pemohonId, $layananId, $pengajuanId);
+        $this->siapkanDraft($u, $pemohonId, $layananId, $pengajuanId);
 
         $draft = DB::transaction(function () use ($u, $pemohonId, $layananId, $pengajuanId, $scopeKey, $data) {
-            $d = Draft::where('scope_key', $scopeKey)->lockForUpdate()->first();
-            if (!$d) {
-                $d = new Draft([
-                    'user_id'      => $u['id'],
-                    'pemohon_id'   => $pemohonId,
-                    'layanan_id'   => $layananId,
-                    'pengajuan_id' => $pengajuanId,
-                    'scope_key'    => $scopeKey,
-                    'files'        => [],
-                ]);
-            }
+            $d = Draft::where('scope_key', $scopeKey)->lockForUpdate()->firstOrFail();
             // Hanya perbarui teks/isian, JANGAN menimpa metadata berkas dari frontend
             $d->data = $data;
             $d->expires_at = now()->addDays((int) config('kelurahan.draft_retensi_hari', 30));
@@ -150,21 +151,11 @@ class DraftController extends Controller
         }
 
         $scopeKey = Draft::makeScopeKey($u['id'], $pemohonId, $layananId, $pengajuanId);
+        $this->siapkanDraft($u, $pemohonId, $layananId, $pengajuanId);
         $oldPath = null;
 
         $draft = DB::transaction(function () use ($u, $pemohonId, $layananId, $pengajuanId, $scopeKey, $syaratLabel, $meta, &$oldPath) {
-            $d = Draft::where('scope_key', $scopeKey)->lockForUpdate()->first();
-            if (!$d) {
-                $d = new Draft([
-                    'user_id'      => $u['id'],
-                    'pemohon_id'   => $pemohonId,
-                    'layanan_id'   => $layananId,
-                    'pengajuan_id' => $pengajuanId,
-                    'scope_key'    => $scopeKey,
-                    'data'         => [],
-                    'files'        => [],
-                ]);
-            }
+            $d = Draft::where('scope_key', $scopeKey)->lockForUpdate()->firstOrFail();
             $files = is_array($d->files) ? $d->files : [];
             if (!empty($files[$syaratLabel]['path'])) {
                 $oldPath = $files[$syaratLabel]['path'];

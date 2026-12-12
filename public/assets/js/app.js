@@ -197,6 +197,14 @@ document.addEventListener('DOMContentLoaded', () => {
     let pendingRequests = 0;
     let isSubmitting = false;
 
+    draftForm.addEventListener('submit', e => {
+      if (pendingRequests > 0) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setStatus('Tunggu hingga semua berkas selesai diunggah sebelum mengirim.', true);
+      }
+    }, true);
+
     window.addEventListener('beforeunload', e => {
       if (pendingRequests > 0 && !isSubmitting) {
         e.preventDefault();
@@ -379,6 +387,9 @@ document.addEventListener('DOMContentLoaded', () => {
           .then(r => r.json())
           .then(json => {
             if (json.success) {
+              // Berkas sudah tersimpan di draft. Jangan kirim ulang seluruh berkas
+              // pada POST pengajuan karena gabungannya dapat melampaui batas Vercel.
+              input.value = '';
               const draftIdInput = document.getElementById('draft-id');
               if (draftIdInput && json.draft_id) draftIdInput.value = json.draft_id;
               if (label) {
