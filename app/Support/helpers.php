@@ -844,7 +844,7 @@ function svg_ilustrasi(string $nama): string
 // =====================================================================
 function email_aktif(): bool
 {
-    return (string) config('mail.mailers.smtp.username') !== '' && (string) config('mail.mailers.smtp.password') !== '';
+    return config('mail.default') === 'smtp' && (string) config('mail.mailers.smtp.username') !== '' && (string) config('mail.mailers.smtp.password') !== '';
 }
 
 /**
