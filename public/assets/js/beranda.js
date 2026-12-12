@@ -16,10 +16,12 @@
     sudahSiap = true;
     pre?.classList.add('selesai');
     document.body.classList.add('siap');
-    setTimeout(() => pre?.remove(), 700);
+    setTimeout(() => pre?.remove(), 200);
   };
-  window.addEventListener('load', () => setTimeout(siap, 250));
-  setTimeout(siap, 1800); // jaga-jaga kalau gambar lambat
+  // Isi halaman dapat digunakan tanpa menunggu gambar atau iframe selesai.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siap, { once: true });
+  else siap();
+  setTimeout(siap, 1000);
 
   // ---------- 2. Judul dipecah per huruf ----------
   $$('[data-split]').forEach(el => {

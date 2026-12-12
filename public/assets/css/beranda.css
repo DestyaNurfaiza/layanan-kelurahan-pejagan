@@ -5,7 +5,7 @@
    ========================================================= */
 
 /* ---------- Preloader ---------- */
-#preloader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;transition:opacity .5s ease,visibility .5s}
+#preloader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#fff;transition:opacity .15s ease,visibility .15s}
 #preloader.selesai{opacity:0;visibility:hidden}
 #preloader .cincin{width:44px;height:44px;border-radius:9999px;border:3px solid #dbeafe;border-top-color:#2563eb;animation:putar .8s linear infinite}
 @keyframes putar{to{transform:rotate(360deg)}}

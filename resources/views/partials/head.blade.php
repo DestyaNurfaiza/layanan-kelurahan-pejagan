@@ -9,9 +9,8 @@
   <meta name="description" content="Ajukan surat keterangan {{ kel('nama') }} secara online, tanpa antre.">
   <meta name="theme-color" content="#1e3a8a">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" href="{{ asset('assets/fonts/inter-7607354f1c7c.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ asset('assets/fonts/inter.css') }}?v={{ @filemtime(public_path('assets/fonts/inter.css')) }}">
 @if (kel('tailwind_cdn'))
   <!-- Tailwind CDN (mode lama). Disarankan memakai file lokal: TAILWIND_CDN=false di .env -->
   <script src="https://cdn.tailwindcss.com/3.4.16" nonce="{{ csp_nonce() }}"></script>
