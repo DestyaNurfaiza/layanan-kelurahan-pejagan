@@ -12,6 +12,7 @@ Simpan nilai rahasia di Environment Variables Vercel, bukan di Git. Integrasi Su
 | `APP_DEBUG` | `false` |
 | `APP_KEY` | Kunci acak khusus produksi |
 | `APP_URL` | URL HTTPS produksi |
+| `APP_TRUSTED_HOSTS` | Alias resmi proyek Vercel, dipisahkan dengan koma |
 | `DB_CONNECTION` | `pgsql` |
 | `DB_SCHEMA` | `kelurahan` |
 | `DB_SSLMODE` | `require` |
@@ -24,6 +25,8 @@ Simpan nilai rahasia di Environment Variables Vercel, bukan di Git. Integrasi Su
 | `GOOGLE_REDIRECT_URI` | `${APP_URL}/google-callback` (isi URL lengkap di Vercel) |
 
 PDO PostgreSQL memakai parameter tanpa prepared statement bernama agar sesuai dengan transaction pooler Supabase. Schema `kelurahan` dipisahkan dari schema Data API; RLS diaktifkan dan akses role `anon` serta `authenticated` ke schema aplikasi dicabut. Otorisasi tetap dijalankan Laravel.
+
+Host dari `VERCEL_URL`, `VERCEL_BRANCH_URL`, dan `VERCEL_PROJECT_PRODUCTION_URL` otomatis masuk daftar host yang diterima. Pada deployment produksi, kunjungan GET/HEAD melalui alias dialihkan ke `APP_URL` sebelum sesi dimulai. Dengan demikian URL **Visit** pada dashboard Vercel tetap berfungsi dan login Google memakai callback serta cookie pada domain utama. Host lain tetap ditolak.
 
 ## Menyiapkan database baru
 

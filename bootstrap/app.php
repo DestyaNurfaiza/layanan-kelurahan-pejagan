@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HeaderKeamanan;
+use App\Http\Middleware\CanonicalHost;
 use App\Http\Middleware\KhususTamu;
 use App\Http\Middleware\WajibLogin;
 use Illuminate\Foundation\Application;
@@ -33,9 +34,18 @@ $app = Application::configure(basePath: dirname(__DIR__))
         // Kata sandi tidak di-trim (spasi di awal/akhir tetap bagian dari kata sandi)
         $middleware->trimStrings(except: ['password', 'password_confirm', 'password_lama']);
 
-        // Hanya menerima Host yang sama dengan APP_URL (mencegah Host header injection
-        // pada tautan reset kata sandi). Aktif saat APP_ENV=production.
-        $middleware->trustHosts();
+        // Terima domain utama dan host resmi deployment ini, tanpa wildcard seluruh Vercel.
+        $middleware->trustHosts(at: function () {
+            $hosts = array_merge(
+                [parse_url((string) config('app.url'), PHP_URL_HOST)],
+                (array) config('deployment.trusted_hosts', []),
+            );
+            $hosts = array_filter(array_map(fn ($host) => trim((string) $host), $hosts),
+                fn ($host) => $host !== '' && filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME));
+
+            return array_map(fn ($host) => '^'.preg_quote($host).'$', array_unique($hosts));
+        }, subdomains: false);
+        $middleware->append(CanonicalHost::class);
 
         // Cookie sesi & CSRF dienkripsi (bawaan). Token CSRF wajib di semua form POST (bawaan web).
     })
