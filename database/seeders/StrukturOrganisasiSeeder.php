@@ -206,6 +206,11 @@ class StrukturOrganisasiSeeder extends Seeder
         foreach ($individu as $item) {
             $penugasanList = $item['penugasan'];
             unset($item['penugasan']);
+            // Unggahan lokal tidak ikut image deployment. Foto online diisi melalui
+            // penyimpanan permanen dan tidak boleh ditimpa dengan alamat lokal seed.
+            if (config('services.supabase.storage_enabled') && !str_starts_with((string) ($item['foto'] ?? ''), 'https://')) {
+                $item['foto'] = null;
+            }
 
             $existing = DB::table('pejabat')->whereRaw('LOWER(nama) = ?', [mb_strtolower($item['nama'])])->first();
 

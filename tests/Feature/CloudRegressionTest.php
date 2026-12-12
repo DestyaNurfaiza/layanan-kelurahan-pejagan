@@ -138,4 +138,15 @@ class CloudRegressionTest extends TestCase
         $this->post('/draft/upload/'.rawurlencode($syarat['label']),['pengajuan_id'=>$id,'file'=>UploadedFile::fake()->image('pengganti.jpg')])->assertOk()->assertJson(['success'=>true]);
         $this->assertDatabaseHas('drafts',['user_id'=>$u->id,'pengajuan_id'=>$id,'layanan_id'=>$layanan->id]);
     }
+
+    public function test_seed_cloud_tidak_membuat_alamat_foto_lokal_dan_mempertahankan_foto_admin(): void
+    {
+        $this->storage();
+        $this->seed();
+        $this->assertSame(0,DB::table('pejabat')->whereNotNull('foto')->count());
+        $url='https://uji.supabase.co/storage/v1/object/public/kelurahan-public/struktur/foto-admin.webp';
+        DB::table('pejabat')->where('nama','ABD. AZIS, SE')->update(['foto'=>$url]);
+        $this->seed();
+        $this->assertDatabaseHas('pejabat',['nama'=>'ABD. AZIS, SE','foto'=>$url]);
+    }
 }
