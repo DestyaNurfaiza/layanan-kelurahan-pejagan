@@ -89,6 +89,7 @@ class DraftController extends Controller
         $u = pengguna();
         $layananId = (int) $request->input('layanan_id');
         $pengajuanId = $request->filled('pengajuan_id') ? (int) $request->input('pengajuan_id') : null;
+        if ($pengajuanId) $layananId = (int) DB::table('pengajuan')->where('id', $pengajuanId)->value('layanan_id');
         $pemohonId = is_rtrw($u) ? (int) $request->input('pemohon_id', 0) : (int) $u['id'];
 
         if (!$layananId || !$pemohonId || !cari_layanan($layananId, !$pengajuanId)) {
@@ -123,6 +124,7 @@ class DraftController extends Controller
         $u = pengguna();
         $layananId = (int) $request->input('layanan_id');
         $pengajuanId = $request->filled('pengajuan_id') ? (int) $request->input('pengajuan_id') : null;
+        if ($pengajuanId) $layananId = (int) DB::table('pengajuan')->where('id', $pengajuanId)->value('layanan_id');
         $pemohonId = is_rtrw($u) ? (int) $request->input('pemohon_id', 0) : (int) $u['id'];
         $syaratLabel = urldecode($syarat);
 

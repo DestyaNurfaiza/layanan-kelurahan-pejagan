@@ -262,10 +262,10 @@ class LaporanPengajuanService
         // Filter pencarian teks
         if (!empty($filter['cari'])) {
             $pola = like_aman($filter['cari']);
-            $q->where(fn ($w) => $w->where('p.kode', 'like', $pola)
-                ->orWhere('u.nama', 'like', $pola)
-                ->orWhere('u.nik', 'like', $pola)
-                ->orWhere('p.keperluan', 'like', $pola));
+            $q->where(fn ($w) => $w->whereLike('p.kode', $pola)
+                ->orWhereLike('u.nama', $pola)
+                ->orWhereLike('u.nik', $pola)
+                ->orWhereLike('p.keperluan', $pola));
         }
 
         return $q;

@@ -19,7 +19,7 @@ class StrukturOrganisasiService
         }
         if ($cari !== null && $cari !== '') {
             $pola = like_aman($cari);
-            $q->where(fn ($w) => $w->where('nama', 'like', $pola)->orWhere('jabatan', 'like', $pola)->orWhere('nip', 'like', $pola));
+            $q->where(fn ($w) => $w->whereLike('nama', $pola)->orWhereLike('jabatan', $pola)->orWhereLike('nip', $pola));
         }
         if ($unit !== null && $unit !== '') {
             $q->where('unit_kerja', $unit);

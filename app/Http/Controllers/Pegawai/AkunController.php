@@ -42,7 +42,7 @@ class AkunController extends Controller
             }
             if ($cari !== '') {
                 $pola = like_aman($cari);
-                $q->where(fn ($w) => $w->where('nama', 'like', $pola)->orWhere('email', 'like', $pola));
+                $q->where(fn ($w) => $w->whereLike('nama', $pola)->orWhereLike('email', $pola));
             }
             $daftar = semua($q->orderBy('role')->orderBy('nama'));
         } elseif ($tab === 'rtrw') {
@@ -58,7 +58,7 @@ class AkunController extends Controller
             }
             if ($cari !== '') {
                 $pola = like_aman($cari);
-                $q->where(fn ($w) => $w->where('nama', 'like', $pola)->orWhere('email', 'like', $pola)->orWhere('nik', 'like', $pola)->orWhere('no_hp', 'like', $pola));
+                $q->where(fn ($w) => $w->whereLike('nama', $pola)->orWhereLike('email', $pola)->orWhereLike('nik', $pola)->orWhereLike('no_hp', $pola));
             }
             $daftar = semua($q->orderBy('rw')->orderBy('rt')->orderBy('role')->orderBy('nama'));
             if ($editId) {
@@ -71,7 +71,7 @@ class AkunController extends Controller
                 ->select('u.*', DB::raw('(SELECT COUNT(*) FROM pengajuan p WHERE p.user_id = u.id) AS jml'))
                 ->where('u.role', 'warga');
             if ($cari !== '') {
-                $q->where(fn ($w) => $w->where('u.nama', 'like', $pola)->orWhere('u.email', 'like', $pola)->orWhere('u.nik', 'like', $pola));
+                $q->where(fn ($w) => $w->whereLike('u.nama', $pola)->orWhereLike('u.email', $pola)->orWhereLike('u.nik', $pola));
             }
             if ($filterRw) $q->where('u.rw', $filterRw);
             if ($filterRt) $q->where('u.rt', $filterRt);

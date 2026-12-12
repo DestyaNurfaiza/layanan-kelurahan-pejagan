@@ -124,4 +124,18 @@ class CloudRegressionTest extends TestCase
         $this->assertDatabaseMissing('berita',['judul'=>'Video palsu']);
         Http::assertNothingSent();
     }
+
+    public function test_draft_perbaikan_menentukan_layanan_dari_pengajuan(): void
+    {
+        $this->seed();
+        $this->storage();
+        Http::fake(['uji.supabase.co/storage/v1/object/*'=>Http::response(['Key'=>'uji'])]);
+        $u=$this->warga();
+        $layanan=DB::table('layanan')->where('slug','usaha')->first();
+        $id=DB::table('pengajuan')->insertGetId(['kode'=>'UJI-PERBAIKAN','user_id'=>$u->id,'layanan_id'=>$layanan->id,'status'=>'perbaikan','keperluan'=>'Uji','data_pemohon'=>'{}','data_isian'=>'{}','diajukan_at'=>now(),'updated_at'=>now()]);
+        $this->actingAs($u)->postJson('/draft/save',['pengajuan_id'=>$id,'keperluan'=>'Perbaikan draft'])->assertOk()->assertJson(['success'=>true]);
+        $syarat=collect(parse_syarat($layanan->syarat))->first(fn ($s)=>$s['unggah']);
+        $this->post('/draft/upload/'.rawurlencode($syarat['label']),['pengajuan_id'=>$id,'file'=>UploadedFile::fake()->image('pengganti.jpg')])->assertOk()->assertJson(['success'=>true]);
+        $this->assertDatabaseHas('drafts',['user_id'=>$u->id,'pengajuan_id'=>$id,'layanan_id'=>$layanan->id]);
+    }
 }

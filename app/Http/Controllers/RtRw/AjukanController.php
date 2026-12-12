@@ -114,7 +114,7 @@ class AjukanController extends Controller
             }
             if ($cari !== '') {
                 $pola = like_aman($cari);
-                $q->where(fn ($w) => $w->where('nama', 'like', $pola)->orWhere('nik', 'like', $pola));
+                $q->where(fn ($w) => $w->whereLike('nama', $pola)->orWhereLike('nik', $pola));
             }
             $daftarWarga = semua($q->orderBy('rt')->orderBy('nama')->limit(50));
             foreach ($daftarWarga as &$dw) unset($dw['password_hash'], $dw['google_id']);

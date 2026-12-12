@@ -53,7 +53,7 @@ class WargaController extends Controller
 
         if ($cari !== '') {
             $pola = like_aman($cari);
-            $q->where(fn ($w) => $w->where('u.nama', 'like', $pola)->orWhere('u.nik', 'like', $pola));
+            $q->where(fn ($w) => $w->whereLike('u.nama', $pola)->orWhereLike('u.nik', $pola));
         }
 
         $daftar = semua($q->orderBy('u.rt')->orderBy('u.nama')->limit(200));
