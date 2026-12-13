@@ -386,6 +386,17 @@ function syarat_unggah(string $teks): array
     return array_values(array_filter(parse_syarat($teks), fn ($s) => $s['unggah']));
 }
 
+/** Pengingat hanya untuk materai yang memang disyaratkan dibawa, bukan berkas unggahan. */
+function pengingat_materai(string $syarat): ?string
+{
+    $materai = [];
+    foreach (parse_syarat($syarat) as $s) {
+        if ($s['unggah'] || !preg_match('/\b(materai|meterai)\b/iu', $s['label'])) continue;
+        $materai[] = lcfirst(trim(preg_replace('/\s*\(dibawa[^)]*\)/iu', '', $s['label'])));
+    }
+    return $materai ? 'Jangan lupa membawa ' . implode(', ', array_unique($materai)) . ' saat pengambilan surat.' : null;
+}
+
 // ---------- Seksi pelayanan ----------
 /** [kunci => nama], urut sesuai config/kelurahan.php */
 function daftar_seksi(): array
@@ -588,6 +599,9 @@ function kabari_warga(int $pengajuanId): void
         'ditolak'      => 'Mohon maaf, pengajuan kamu tidak dapat diproses. Silakan buka website untuk melihat alasannya.',
         'siap_diambil' => 'Surat kamu sudah selesai dan siap diambil di kantor kelurahan. Jangan lupa membawa KTP asli.',
     ][$p['status']] ?? '';
+    if ($p['status'] === 'siap_diambil' && ($pengingat = pengingat_materai($p['syarat_layanan'] ?? ''))) {
+        $pesan .= ' ' . $pengingat;
+    }
     $isi = '<p>Halo ' . e($p['pemohon']['nama'] ?? '') . ',</p><p>' . e($pesan) . '</p>'
          . '<p><b>' . e($p['nama_layanan']) . '</b><br>Kode pengajuan: ' . e($p['kode']) . '<br>Status: ' . e(label_status($p['status'])) . '</p>'
          . '<p><a href="' . e(url('warga/detail?id=' . $p['id'])) . '">Lihat pengajuan</a></p>';

@@ -51,6 +51,9 @@
     <p class="font-bold">Surat siap diambil di kantor kelurahan</p>
     <p class="mt-1">Bawa KTP asli dan sebutkan kode pengajuan <b>{{ $p['kode'] }}</b>. Jam layanan:
       @foreach (kel('jam_layanan') as $h => $j)@if ($j !== 'Tutup'){{ "$h $j" }}; @endif @endforeach</p>
+    @if ($pengingat = pengingat_materai($p['syarat_layanan'] ?? ''))
+      <p class="mt-1 font-semibold">{{ $pengingat }}</p>
+    @endif
   </div>
 @endif
 

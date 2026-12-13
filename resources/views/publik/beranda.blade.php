@@ -298,8 +298,8 @@
 <!-- ================= KONTAK ================= -->
 <section id="kontak" class="relative mt-14 overflow-hidden bg-gradient-to-b from-biru-900 to-biru-950 py-20 text-white">
   <div class="kisi absolute inset-0"></div>
-  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2">
-    <div data-reveal="kiri">
+  <div class="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-2">
+    <div class="min-w-0" data-reveal="kiri">
       {!! label_bagian('Kontak & Jam Layanan', true) !!}
       <h2 class="mt-4 text-4xl font-extrabold sm:text-5xl">Kunjungi kami</h2>
       <p class="mt-4 max-w-md text-white/70">Pengajuan online bisa kapan saja. Pengambilan surat mengikuti jam kantor berikut.</p>
@@ -309,7 +309,7 @@
         @endforeach
       </dl>
     </div>
-    <div class="grid content-start gap-4 sm:grid-cols-2" data-reveal="kanan">
+    <div class="grid min-w-0 grid-cols-1 content-start gap-4 sm:grid-cols-2" data-reveal="kanan">
       {{-- Alamat + peta Google Maps (di atas Telepon & Email) --}}
       <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:col-span-2">
         @if (kel('maps_embed'))

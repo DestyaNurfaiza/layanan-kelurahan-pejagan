@@ -53,6 +53,9 @@
   <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm text-emerald-900">
     <p class="font-bold">Surat siap diambil di kantor kelurahan</p>
     <p class="mt-1">Informasikan kepada warga untuk membawa KTP asli dan menyebutkan kode pengajuan <b>{{ $p['kode'] }}</b>.</p>
+    @if ($pengingat = pengingat_materai($p['syarat_layanan'] ?? ''))
+      <p class="mt-1 font-semibold">{{ $pengingat }}</p>
+    @endif
   </div>
 @endif
 

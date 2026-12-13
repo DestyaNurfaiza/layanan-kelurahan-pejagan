@@ -69,6 +69,9 @@ class NotifikasiService
         ][$status] ?? null;
 
         if ($isi) {
+            if ($status === 'siap_diambil' && ($pengingat = pengingat_materai($p['syarat_layanan'] ?? ''))) {
+                $isi[1] = $pengingat . ' ' . $isi[1];
+            }
             if ($dibantuRtRw) {
                 $this->kirim($diajukanOlehId, $isi[0], $isi[1], $keRtRw, $isi[2]);
             }
