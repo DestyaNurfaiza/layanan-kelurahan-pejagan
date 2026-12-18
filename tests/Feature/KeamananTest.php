@@ -94,7 +94,7 @@ class KeamananTest extends TestCase
     {
         $id = $this->akun('warga', 'w@uji.id');
         $this->masuk('w@uji.id');
-        $this->post('/warga/profil', ['nama' => 'Warga', 'nik' => '3526000000000001', 'no_hp' => '081234567890', 'tempat_lahir' => 'X',
+        $this->post('/warga/profil', ['nama' => 'Warga', 'nik' => '3526000000000001', 'no_kk' => '3526000000009999', 'no_hp' => '081234567890', 'tempat_lahir' => 'X',
             'tanggal_lahir' => '1990-01-01', 'jenis_kelamin' => 'Laki-laki', 'agama' => 'Islam', 'status_kawin' => 'Kawin',
             'pekerjaan' => 'PNS', 'alamat' => 'Jl. Uji 1', 'rt' => '1', 'rw' => '1', 'role' => 'admin']);
         $this->assertSame('warga', DB::table('users')->where('id', $id)->value('role'));

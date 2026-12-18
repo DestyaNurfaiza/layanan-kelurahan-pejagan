@@ -19,6 +19,7 @@ class CloudRegressionTest extends TestCase
     {
         $id = DB::table('users')->insertGetId([
             'nama'=>'Warga Uji Cloud', 'email'=>$email, 'role'=>'warga', 'nik'=>'3526010101900021',
+            'no_kk'=>'3526010101909999',
             'no_hp'=>'081234567890', 'tempat_lahir'=>'Bangkalan', 'tanggal_lahir'=>'1990-01-01',
             'jenis_kelamin'=>'Perempuan', 'agama'=>'Islam', 'status_kawin'=>'Kawin',
             'pekerjaan'=>'Wiraswasta', 'alamat'=>'Alamat Uji', 'rt'=>'001', 'rw'=>'001',

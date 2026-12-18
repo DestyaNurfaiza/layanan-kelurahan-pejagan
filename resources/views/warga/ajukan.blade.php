@@ -26,6 +26,7 @@
   <!-- ================= FORMULIR ================= -->
   <a href="{{ url($edit ? 'warga/detail?id=' . $edit['id'] : 'warga/ajukan') }}" class="text-sm font-semibold text-biru-700 hover:underline">&larr; {{ $edit ? 'Kembali ke detail' : 'Pilih jenis surat lain' }}</a>
   <h1 class="mt-3 text-2xl font-extrabold text-biru-950">{{ $edit ? 'Perbaiki: ' : '' }}{{ $layanan['nama'] }}</h1>
+  @include('partials.info-nikah')
   <p class="mt-1 text-sm text-slate-600">{{ $layanan['ringkas'] }}</p>
   <p class="mt-2 flex flex-wrap items-center gap-2 text-xs">
     <span class="rounded-full bg-biru-50 px-2.5 py-1 font-semibold text-biru-700">{{ nama_seksi($layanan['seksi'] ?? null) }}</span>

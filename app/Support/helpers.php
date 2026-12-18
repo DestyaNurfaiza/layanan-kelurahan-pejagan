@@ -249,6 +249,7 @@ function badge_status(string $s): string
 // =====================================================================
 const PROFIL_WAJIB = [
     'nik'           => 'NIK',
+    'no_kk'         => 'Nomor KK',
     'no_hp'         => 'Nomor HP/WA',
     'tempat_lahir'  => 'Tempat lahir',
     'tanggal_lahir' => 'Tanggal lahir',
@@ -289,6 +290,7 @@ function snapshot_pemohon(array $p): array
     return [
         'nama'                 => $p['nama'] ?? null,
         'nik'                  => $p['nik'] ?? null,
+        'no_kk'                => $p['no_kk'] ?? null,
         'no_hp'                => $p['no_hp'] ?? null,
         'email'                => $p['email'] ?? null,
         'tempat_lahir'         => $p['tempat_lahir'] ?? null,
@@ -309,13 +311,14 @@ function snapshot_pemohon(array $p): array
 /** Kode data pemohon yang bisa dipakai di template surat. */
 function snapshot_kosong(): array
 {
-    return array_fill_keys(['nama', 'nik', 'tempat_lahir', 'tanggal_lahir', 'tempat_tanggal_lahir', 'jenis_kelamin', 'agama', 'status_kawin', 'pekerjaan', 'kewarganegaraan', 'alamat', 'rt', 'rw', 'alamat_lengkap', 'no_hp', 'email'], '');
+    return array_fill_keys(['nama', 'nik', 'no_kk', 'tempat_lahir', 'tanggal_lahir', 'tempat_tanggal_lahir', 'jenis_kelamin', 'agama', 'status_kawin', 'pekerjaan', 'kewarganegaraan', 'alamat', 'rt', 'rw', 'alamat_lengkap', 'no_hp', 'email'], '');
 }
 
 /** Urutan data pemohon yang ditampilkan di surat dan di halaman periksa. */
 const FIELD_PEMOHON = [
     'nama'                 => 'Nama lengkap',
     'nik'                  => 'NIK',
+    'no_kk'                => 'Nomor KK',
     'tempat_tanggal_lahir' => 'Tempat, tanggal lahir',
     'jenis_kelamin'        => 'Jenis kelamin',
     'agama'                => 'Agama',
@@ -609,12 +612,12 @@ function kabari_warga(int $pengajuanId): void
 }
 
 /**
- * Nomor surat otomatis, urut per tahun.
- * Dikunci (lock) supaya dua pegawai yang menyetujui bersamaan tidak mendapat nomor yang sama.
+ * Simpan nomor surat yang diisi petugas sesuai penomoran seksi.
+ * Kunci persetujuan agar pengajuan yang sama tidak disetujui bersamaan.
  */
-function setujui_dengan_nomor_surat(array $p, int $olehId): string
+function setujui_dengan_nomor_surat(array $p, int $olehId, string $nomor): string
 {
-    return app(\App\Services\PengajuanService::class)->setujuiDenganNomorSurat($p, $olehId);
+    return app(\App\Services\PengajuanService::class)->setujuiDenganNomorSurat($p, $olehId, $nomor);
 }
 
 // =====================================================================

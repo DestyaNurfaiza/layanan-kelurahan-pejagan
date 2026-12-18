@@ -72,6 +72,7 @@
 
     <section class="{{ KELAS_KARTU }}">
       <h2 class="font-bold text-biru-950">Data surat</h2>
+      <p class="mt-1 text-sm text-slate-500">Petugas yang menangani: {{ $p['nama_petugas'] ?: 'Belum ditugaskan' }}</p>
       <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
         <div class="sm:col-span-2"><dt class="text-xs text-slate-400">Keperluan</dt><dd class="font-medium">{{ $p['keperluan'] }}</dd></div>
         @foreach ($defIsian as $d)

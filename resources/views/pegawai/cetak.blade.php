@@ -32,6 +32,7 @@
       'Status Perkawinan'        => $p['pemohon']['status_kawin'] ?? '-',
       'A l a m a t'              => $p['pemohon']['alamat_lengkap'] ?? '-',
       'No. NIK'                  => $p['pemohon']['nik'] ?? '-',
+      'No. KK'                   => $p['pemohon']['no_kk'] ?? '-',
   ];
 @endphp
 <!doctype html>

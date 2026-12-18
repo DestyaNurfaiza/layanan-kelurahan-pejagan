@@ -31,6 +31,10 @@
           <p class="mt-1 text-xs text-slate-500" data-nik-info>0/16 digit</p>
         </div>
         <div>
+          <label class="{{ KELAS_LABEL }}" for="no_kk">Nomor KK</label>
+          <input id="no_kk" name="no_kk" required inputmode="numeric" maxlength="16" value="{{ $nilai('no_kk') }}" class="{{ KELAS_INPUT }} tracking-wider">
+        </div>
+        <div>
           <label class="{{ KELAS_LABEL }}" for="no_hp">Nomor HP/WhatsApp</label>
           <input id="no_hp" name="no_hp" required maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx" value="{{ $nilai('no_hp') }}" class="{{ KELAS_INPUT }}">
         </div>

@@ -9,6 +9,7 @@
           <p class="mt-6 text-[11px] font-bold uppercase tracking-wider text-biru-500">{{ nama_seksi($l['seksi']) }}</p>
           <h3 class="mt-1 text-lg font-bold text-biru-950">{{ $l['nama'] }}</h3>
           <p class="mt-2 text-sm text-slate-500">{{ $l['ringkas'] }}</p>
+          @include('partials.info-nikah', ['layanan' => $l])
           <ul class="mt-5 space-y-2.5 border-t border-slate-100 pt-5 text-sm text-slate-600">
             @foreach (parse_syarat($l['syarat']) as $sy)
               <li class="flex gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-biru-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 13l4 4L19 7"/></svg>{{ $sy['label'] }}</li>

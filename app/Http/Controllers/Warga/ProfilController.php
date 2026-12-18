@@ -28,6 +28,7 @@ class ProfilController extends Controller
         $d = [
             'nama'            => mb_substr(trim(preg_replace('/\s+/', ' ', $s('nama'))), 0, 100),
             'nik'             => preg_replace('/\D/', '', $s('nik')),
+            'no_kk'           => trim($s('no_kk')),
             'no_hp'           => preg_replace('/[^\d+]/', '', $s('no_hp')),
             'tempat_lahir'    => mb_substr(trim($s('tempat_lahir')), 0, 60),
             'tanggal_lahir'   => trim($s('tanggal_lahir')),
@@ -44,6 +45,7 @@ class ProfilController extends Controller
         $galat = null;
         if (mb_strlen($d['nama']) < 3)                                   $galat = 'Nama lengkap minimal 3 huruf.';
         elseif (!preg_match('/^\d{16}$/', $d['nik']))                    $galat = 'NIK harus 16 digit angka.';
+        elseif (!preg_match('/^\d{16}$/', $d['no_kk']))                  $galat = 'Nomor KK harus 16 digit angka.';
         elseif (!preg_match('/^\+?\d{9,15}$/', $d['no_hp']))             $galat = 'Nomor HP/WA tidak valid.';
         elseif ($d['tempat_lahir'] === '')                               $galat = 'Tempat lahir wajib diisi.';
         elseif (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d['tanggal_lahir']) || !checkdate((int) substr($d['tanggal_lahir'], 5, 2), (int) substr($d['tanggal_lahir'], 8, 2), (int) substr($d['tanggal_lahir'], 0, 4)) || $d['tanggal_lahir'] > date('Y-m-d')) $galat = 'Tanggal lahir tidak valid.';

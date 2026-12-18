@@ -156,7 +156,17 @@ class PengajuanController extends Controller
 
         switch ($aksi) {
             case 'setujui':
-                $nomor = $this->pengajuanService->setujuiDenganNomorSurat($p, (int) $u['id']);
+                $validator = \Illuminate\Support\Facades\Validator::make($request->only('nomor_surat'), [
+                    'nomor_surat' => ['required', 'string', 'max:60', 'regex:/^[^\p{C}<>]+$/u'],
+                ], ['nomor_surat.required' => 'Nomor surat wajib diisi sesuai penomoran seksi.',
+                    'nomor_surat.max' => 'Nomor surat maksimal 60 karakter.',
+                    'nomor_surat.string' => 'Nomor surat harus berupa teks.',
+                    'nomor_surat.regex' => 'Nomor surat mengandung karakter yang tidak valid.']);
+                if ($validator->fails()) {
+                    flash('error', $validator->errors()->first());
+                    return $kembali->withInput();
+                }
+                $nomor = $this->pengajuanService->setujuiDenganNomorSurat($p, (int) $u['id'], $validator->validated()['nomor_surat']);
                 flash('success', 'Pengajuan disetujui dengan nomor ' . $nomor . '. Silakan cetak surat lalu mintakan tanda tangan Lurah.');
                 break;
             case 'perbaikan':

@@ -18,6 +18,7 @@ class ProfilRequest extends FormRequest
         return [
             'nama'            => ['required', 'string', 'min:3', 'max:100'],
             'nik'             => ['required', 'regex:/^\d{16}$/'],
+            'no_kk'           => ['required', 'regex:/^\d{16}$/'],
             'no_hp'           => ['required', 'regex:/^\+?\d{9,15}$/'],
             'tempat_lahir'    => ['required', 'string', 'max:60'],
             'tanggal_lahir'   => ['required', 'date_format:Y-m-d', 'before_or_equal:today'],
@@ -39,6 +40,8 @@ class ProfilRequest extends FormRequest
             'nama.required'          => 'Nama lengkap minimal 3 huruf.',
             'nik.regex'              => 'NIK harus 16 digit angka.',
             'nik.required'           => 'NIK harus 16 digit angka.',
+            'no_kk.required'         => 'Nomor KK harus 16 digit angka.',
+            'no_kk.regex'            => 'Nomor KK harus 16 digit angka.',
             'no_hp.regex'            => 'Nomor HP/WA tidak valid.',
             'no_hp.required'         => 'Nomor HP/WA tidak valid.',
             'tempat_lahir.required'  => 'Tempat lahir wajib diisi.',

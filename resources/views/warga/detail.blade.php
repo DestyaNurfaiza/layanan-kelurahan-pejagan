@@ -62,6 +62,9 @@
     <section class="{{ KELAS_KARTU }}">
       <h2 class="font-bold text-biru-950">Data surat</h2>
       <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+        <div><dt class="text-xs text-slate-400">Petugas yang menangani</dt><dd class="font-medium">{{ $p['nama_petugas'] ?: 'Belum ditugaskan' }}</dd></div>
+        <div><dt class="text-xs text-slate-400">NIK</dt><dd class="font-mono font-medium">{{ $p['pemohon']['nik'] ?? '-' }}</dd></div>
+        <div><dt class="text-xs text-slate-400">Nomor KK</dt><dd class="font-mono font-medium">{{ $p['pemohon']['no_kk'] ?? '-' }}</dd></div>
         <div class="sm:col-span-2"><dt class="text-xs text-slate-400">Keperluan</dt><dd class="font-medium">{{ $p['keperluan'] }}</dd></div>
         @foreach ($defIsian as $d)
           @continue($d['tipe'] === 'ahli_waris')

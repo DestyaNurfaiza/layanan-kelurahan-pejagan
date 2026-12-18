@@ -159,6 +159,7 @@ class RtRwTest extends TestCase
         $this->post('/rtrw/warga/form', [
             'nama'          => 'Ahmad Duplikat',
             'nik'           => '3526010101750001',
+            'no_kk'         => '3526010101759999',
             'tempat_lahir'  => 'Bangkalan',
             'tanggal_lahir' => '1975-05-10',
             'jenis_kelamin' => 'Laki-laki',
@@ -197,6 +198,7 @@ class RtRwTest extends TestCase
         $wargaId = DB::table('users')->insertGetId([
             'nama'                => 'Siti Warga',
             'nik'                 => '3526010101850005',
+            'no_kk'               => '3526010101859999',
             'tempat_lahir'        => 'Bangkalan',
             'tanggal_lahir'       => '1985-03-15',
             'jenis_kelamin'       => 'Perempuan',
@@ -273,6 +275,7 @@ class RtRwTest extends TestCase
         $this->assertSame($wargaId, (int) $p->user_id);
         $this->assertSame($rtId, (int) $p->diajukan_oleh_id);
         $this->assertSame('rt', $p->sumber_pengajuan);
+        $this->assertSame('3526010101859999', json_decode($p->data_pemohon, true)['no_kk']);
         $this->assertSame('001', $p->rt_pengajuan);
         $this->assertSame('003', $p->rw_pengajuan);
         $this->assertSame(3, DB::table('pengajuan_berkas')->where('pengajuan_id', $p->id)->count());
@@ -321,7 +324,7 @@ class RtRwTest extends TestCase
         // 5. Pegawai menyetujui & mencetak surat -> identitas tetap Siti Warga
         $this->post('/login', ['email' => 'admin@kelurahan.test', 'password' => 'Pegawai123!', 'peran' => 'pegawai']);
         $this->get('/pegawai/periksa?id=' . $p->id)->assertOk();
-        $this->post('/pegawai/periksa', ['id' => $p->id, 'aksi' => 'setujui'])->assertRedirect();
+        $this->post('/pegawai/periksa', ['id' => $p->id, 'aksi' => 'setujui', 'nomor_surat' => '503 / 1 / 433.301.6 / ' . date('Y')])->assertRedirect();
         $this->get('/pegawai/cetak?id=' . $p->id)
             ->assertOk()
             ->assertSee('SITI WARGA')

@@ -69,7 +69,7 @@ class LaporanPengajuanTest extends TestCase
         $this->assertNull(DB::table('pengajuan')->where('id', $id1)->value('disetujui_at'));
 
         // Setujui -> disetujui_at tercatat, ditandatangani_at masih NULL
-        $this->post('/pegawai/periksa', ['id' => $id1, 'aksi' => 'setujui'])->assertRedirect();
+        $this->post('/pegawai/periksa', ['id' => $id1, 'aksi' => 'setujui', 'nomor_surat' => '503 / 1 / 433.301.6 / ' . date('Y')])->assertRedirect();
         $p1 = DB::table('pengajuan')->where('id', $id1)->first();
         $this->assertNotNull($p1->disetujui_at);
         $this->assertNotNull($p1->tanggal_surat);

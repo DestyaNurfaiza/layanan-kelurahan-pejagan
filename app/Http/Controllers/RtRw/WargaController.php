@@ -135,7 +135,7 @@ class WargaController extends Controller
 
         $emailRaw = strtolower(trim($s('email')));
         $noHpRaw  = preg_replace('/[^\d+]/', '', $s('no_hp'));
-        $noKkRaw  = preg_replace('/\D/', '', $s('no_kk'));
+        $noKkRaw  = trim($s('no_kk'));
 
         $d = [
             'nama'            => mb_substr(trim(preg_replace('/\s+/', ' ', $s('nama'))), 0, 100),
@@ -162,7 +162,7 @@ class WargaController extends Controller
             $galat = 'Nama lengkap minimal 3 huruf.';
         } elseif (!preg_match('/^\d{16}$/', $d['nik'])) {
             $galat = 'NIK harus 16 digit angka.';
-        } elseif ($d['no_kk'] !== null && !preg_match('/^\d{16}$/', $d['no_kk'])) {
+        } elseif (!preg_match('/^\d{16}$/', $d['no_kk'] ?? '')) {
             $galat = 'Nomor KK harus 16 digit angka.';
         } elseif ($d['no_hp'] !== null && !preg_match('/^\+?\d{9,15}$/', $d['no_hp'])) {
             $galat = 'Nomor HP/WA tidak valid.';

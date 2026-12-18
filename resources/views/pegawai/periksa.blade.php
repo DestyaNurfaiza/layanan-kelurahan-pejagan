@@ -101,9 +101,12 @@
 
       @if ($p['status'] === 'diperiksa')
         <p class="mt-1 text-sm text-slate-500">Periksa data dan berkas, lalu pilih tindakan.</p>
-        <form method="post" action="{{ url('pegawai/periksa') }}" class="mt-4" data-konfirmasi="Setujui pengajuan ini dan buat nomor surat?">
+        <form method="post" action="{{ url('pegawai/periksa') }}" class="mt-4" data-konfirmasi="Setujui pengajuan ini dengan nomor surat yang diisi?">
           @csrf<input type="hidden" name="id" value="{{ $id }}"><input type="hidden" name="aksi" value="setujui">
-          <button class="{{ KELAS_TOMBOL }} w-full !bg-emerald-600 hover:!bg-emerald-700">✓ Setujui &amp; buat nomor surat</button>
+          <label for="nomor_surat" class="{{ KELAS_LABEL }}">Nomor surat</label>
+          <input id="nomor_surat" name="nomor_surat" required maxlength="60" value="{{ old('nomor_surat') }}" class="{{ KELAS_INPUT }}">
+          <p class="mt-1 text-xs text-slate-500">Isi sesuai penomoran surat pada seksi yang menangani.</p>
+          <button class="{{ KELAS_TOMBOL }} mt-3 w-full !bg-emerald-600 hover:!bg-emerald-700">✓ Setujui pengajuan</button>
         </form>
         <div class="mt-2 grid grid-cols-2 gap-2">
           <button type="button" data-pilih-aksi="perbaikan" class="rounded-xl border-2 border-orange-300 px-3 py-2 text-sm font-semibold text-orange-700 hover:bg-orange-50">Minta perbaikan</button>

@@ -49,7 +49,7 @@ class AlurPengajuanTest extends TestCase
         // Profil wajib lengkap sebelum mengajukan
         $usaha = (int) DB::table('layanan')->where('slug', 'usaha')->value('id');
         $this->get('/warga/ajukan?layanan=' . $usaha)->assertRedirect(url('warga/profil?lanjut=' . $usaha));
-        $this->post('/warga/profil', ['lanjut' => $usaha, 'nama' => 'Siti Aminah', 'nik' => '3526010101900001', 'no_hp' => '081234567890',
+        $this->post('/warga/profil', ['lanjut' => $usaha, 'nama' => 'Siti Aminah', 'nik' => '3526010101900001', 'no_hp' => '081234567890', 'no_kk' => '3526010101909999',
             'tempat_lahir' => 'Bangkalan', 'tanggal_lahir' => '1990-01-01', 'jenis_kelamin' => 'Perempuan', 'agama' => 'Islam',
             'status_kawin' => 'Kawin', 'pekerjaan' => 'Wiraswasta', 'alamat' => 'Jl. Melati 5', 'rt' => '2', 'rw' => '3'])
             ->assertRedirect(url('warga/ajukan?layanan=' . $usaha));
@@ -61,6 +61,7 @@ class AlurPengajuanTest extends TestCase
         ])->assertRedirect();
         $p = DB::table('pengajuan')->first();
         $this->assertSame('diajukan', $p->status);
+        $this->assertSame('3526010101909999', json_decode($p->data_pemohon, true)['no_kk']);
         $this->assertSame(3, DB::table('pengajuan_berkas')->where('pengajuan_id', $p->id)->count());
         $this->get('/warga/detail?id=' . $p->id)->assertOk()->assertSee($p->kode);
 
@@ -70,7 +71,7 @@ class AlurPengajuanTest extends TestCase
         $this->get('/pegawai/periksa?id=' . $p->id)->assertOk();
         $this->assertSame('diperiksa', DB::table('pengajuan')->value('status'));
 
-        $this->post('/pegawai/periksa', ['id' => $p->id, 'aksi' => 'setujui'])->assertRedirect();
+        $this->post('/pegawai/periksa', ['id' => $p->id, 'aksi' => 'setujui', 'nomor_surat' => '503 / 1 / 433.301.6 / ' . date('Y')])->assertRedirect();
         $nomor = DB::table('pengajuan')->value('nomor_surat');
         $this->assertMatchesRegularExpression('#^503 / 1 / 433\.301\.6 / \d{4}$#', $nomor);
         $this->get('/pegawai/cetak?id=' . $p->id)->assertOk()->assertSee('SURAT KETERANGAN USAHA')->assertSee($nomor)
@@ -116,7 +117,7 @@ class AlurPengajuanTest extends TestCase
         $this->post('/daftar', ['nama' => 'Ahmad Waris', 'nik' => '3526010101900002', 'email' => 'ahmad@contoh.id',
             'password' => 'Rahasia123', 'password_confirm' => 'Rahasia123', 'setuju' => '1']);
         $this->post('/login', ['email' => 'ahmad@contoh.id', 'password' => 'Rahasia123', 'peran' => 'warga']);
-        $this->post('/warga/profil', ['nama' => 'Ahmad Waris', 'nik' => '3526010101900002', 'no_hp' => '081234567890',
+        $this->post('/warga/profil', ['nama' => 'Ahmad Waris', 'nik' => '3526010101900002', 'no_hp' => '081234567890', 'no_kk' => '3526010101909999',
             'tempat_lahir' => 'Bangkalan', 'tanggal_lahir' => '1980-01-01', 'jenis_kelamin' => 'Laki-laki', 'agama' => 'Islam',
             'status_kawin' => 'Kawin', 'pekerjaan' => 'Wiraswasta', 'alamat' => 'Jl. Trunojoyo 7', 'rt' => '2', 'rw' => '1']);
         $layanan = DB::table('layanan')->where('slug', 'ahli-waris')->first();
@@ -137,7 +138,7 @@ class AlurPengajuanTest extends TestCase
         $this->post('/logout');
         $this->post('/login', ['email' => 'admin@kelurahan.test', 'password' => 'Pegawai123!', 'peran' => 'pegawai']);
         $this->get('/pegawai/periksa?id=' . $p->id)->assertOk()->assertSee('Dibawa pemohon saat pengambilan');
-        $this->post('/pegawai/periksa', ['id' => $p->id, 'aksi' => 'setujui']);
+        $this->post('/pegawai/periksa', ['id' => $p->id, 'aksi' => 'setujui', 'nomor_surat' => '503 / 1 / 433.301.6 / ' . date('Y')]);
         $this->get('/pegawai/cetak?id=' . $p->id)->assertOk()
             ->assertSee('SURAT PERNYATAAN AHLI WARIS')->assertSee('Yang membuat pernyataan')->assertSee('Materai')
             ->assertSee('Rahmat')->assertSee('Junaidi')->assertSee('CAMAT BANGKALAN')->assertSee('Tanda tangan');

@@ -28,8 +28,8 @@
           <p class="mt-1 text-xs text-slate-500" data-nik-info>0/16 digit</p>
         </div>
         <div>
-          <label class="{{ KELAS_LABEL }}" for="no_kk">Nomor KK <span class="text-xs font-normal text-slate-400">(16 digit, opsional)</span></label>
-          <input id="no_kk" name="no_kk" inputmode="numeric" maxlength="16" value="{{ $nilai('no_kk') }}" class="{{ KELAS_INPUT }} tracking-wider">
+          <label class="{{ KELAS_LABEL }}" for="no_kk">Nomor KK <span class="text-xs font-normal text-slate-400">(16 digit)</span></label>
+          <input id="no_kk" name="no_kk" required inputmode="numeric" maxlength="16" value="{{ $nilai('no_kk') }}" class="{{ KELAS_INPUT }} tracking-wider">
         </div>
         <div>
           <label class="{{ KELAS_LABEL }}" for="tempat_lahir">Tempat lahir <span class="text-red-500">*</span></label>

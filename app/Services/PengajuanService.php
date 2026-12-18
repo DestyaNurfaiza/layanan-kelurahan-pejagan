@@ -98,19 +98,14 @@ class PengajuanService
         }
     }
 
-    public function setujuiDenganNomorSurat(array $p, int $olehId): string
+    public function setujuiDenganNomorSurat(array $p, int $olehId, string $nomor): string
     {
-        return Cache::lock('nomor-surat', 15)->block(10, function () use ($p, $olehId) {
-            $tahun = date('Y');
-            $urut = DB::table('pengajuan')->whereNotNull('nomor_surat')
-                ->whereBetween('tanggal_surat', ["$tahun-01-01", "$tahun-12-31"])->count() + 1;
-            $nomor = strtr((string) kel('format_nomor_surat'), [
-                '{kode}'  => $p['kode_surat'],
-                '{urut}'  => str_pad((string) $urut, 4, '0', STR_PAD_LEFT),
-                '{no}'    => (string) $urut,
-                '{bulan}' => bulan_romawi((int) date('n')),
-                '{tahun}' => $tahun,
-            ]);
+        $nomor = trim($nomor);
+        \Illuminate\Support\Facades\Validator::make(['nomor_surat' => $nomor], [
+            'nomor_surat' => ['required', 'string', 'max:60', 'regex:/^[^\p{C}<>]+$/u'],
+        ])->validate();
+        return Cache::lock('nomor-surat', 15)->block(10, function () use ($p, $olehId, $nomor) {
+            abort_unless(DB::table('pengajuan')->where('id', $p['id'])->value('status') === 'diperiksa', 409, 'Status pengajuan sudah berubah. Muat ulang halaman.');
             $this->ubahStatus((int) $p['id'], 'menunggu_ttd', 'Berkas lengkap. Nomor surat: ' . $nomor, $olehId,
                 ['nomor_surat' => $nomor, 'tanggal_surat' => date('Y-m-d'), 'petugas_id' => $olehId]);
             return $nomor;

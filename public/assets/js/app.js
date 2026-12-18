@@ -596,6 +596,19 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(() => { if (!document.hidden || (bisaNotifBrowser && Notification.permission === 'granted')) ambil(); }, 20000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) ambil(); });
 
+    // Pertahankan panel di dalam layar, termasuk ketika lonceng berada jauh dari tepi kanan.
+    const aturPosisiPanel = () => {
+      panel.style.transform = '';
+      daftar.style.maxHeight = '';
+      const batas = panel.getBoundingClientRect();
+      const geser = Math.min(Math.max(16 - batas.left, 0), innerWidth - 16 - batas.right);
+      panel.style.transform = `translateX(${geser}px)`;
+      const tinggiLain = panel.offsetHeight - daftar.offsetHeight;
+      const batasDaftar = parseFloat(getComputedStyle(daftar).maxHeight);
+      daftar.style.maxHeight = Math.min(batasDaftar, Math.max(0, innerHeight - batas.top - 16 - tinggiLain)) + 'px';
+    };
+    window.addEventListener('resize', () => { if (!panel.classList.contains('hidden')) aturPosisiPanel(); });
+
     // Buka / tutup panel
     tombol.addEventListener('click', e => {
       e.stopPropagation();
@@ -603,6 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!panel.classList.contains('hidden')) {
         ambil();
         tombolIzin.classList.toggle('hidden', !(bisaNotifBrowser && Notification.permission === 'default'));
+        aturPosisiPanel();
       }
     });
     document.addEventListener('click', e => { if (!lonceng.contains(e.target)) panel.classList.add('hidden'); });
